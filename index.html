@@ -1000,8 +1000,8 @@
       if (id && id.length > 10) saveToHistory(id);
     }
     function getShipmentId() { const id=document.getElementById("shipmentInput").value.trim(); if(!id){showToast("⚠️ Please enter a Shipment ID first");return null;} return id; }
-    function openTransworldLogs() { const id=getShipmentId(); if(!id)return; window.open(`http://34.30.43.174:8080/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/web-platform-2/docparser/customs_assistant`,"_blank"); }
-    function openPlatformLogs()   { const id=getShipmentId(); if(!id)return; window.open(`http://34.30.43.174:8080/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank"); }
+    function openTransworldLogs() { const id=getShipmentId(); if(!id)return; window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/web-platform-2/docparser/customs_assistant`,"_blank"); }
+    function openPlatformLogs()   { const id=getShipmentId(); if(!id)return; window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank"); }
     function copyAutoFilled(btn)  { const box=document.getElementById("jsonBox"); if(!box.value){showToast("Nothing to copy yet");return;} box.select();document.execCommand("copy");flashBtn(btn,"Copied!"); }
 
     // ── CARD 2 ──
@@ -1323,7 +1323,7 @@
       _lastCard4State = null;
       updateActionButton(1);
     }
-    function openFillEntryLogs() { try { const json=JSON.parse(document.getElementById("smartJsonBox").value); if (!json.shipment_id||json.shipment_id==="string"){showToast("⚠️ No Shipment ID");return;} const w=window.open(`http://34.30.43.174:8080/commands/logs/shipment/${json.shipment_id}/stream?token=operatorToken543&root_path=${json.root_path}`,"_blank"); if(w){w.blur();window.focus();} } catch(e){showToast("⚠️ Could not read JSON");} }
+    function openFillEntryLogs() { try { const json=JSON.parse(document.getElementById("smartJsonBox").value); if (!json.shipment_id||json.shipment_id==="string"){showToast("⚠️ No Shipment ID");return;} const w=window.open(`http://ops.amari.ai/commands/logs/shipment/${json.shipment_id}/stream?token=operatorToken543&root_path=${json.root_path}`,"_blank"); if(w){w.blur();window.focus();} } catch(e){showToast("⚠️ Could not read JSON");} }
 
     // ── CARD 5: Skip Pill System ──
     let forceFalse=false, activePredefinedPills=new Set(), activeCustomPills=new Set(), noneActive=true;
@@ -1472,13 +1472,13 @@
       try {
         const json = JSON.parse(document.getElementById("smartJsonBox2").value);
         if (emailIdTmp) {
-          const w = window.open(`http://34.30.43.174:8080/commands/logs/${emailIdTmp}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
+          const w = window.open(`http://ops.amari.ai/commands/logs/${emailIdTmp}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
           if(w){ w.blur(); window.focus(); }
         }
         else {
           const logId = emailIdHex || threadId;
           if (!logId) { showToast("⚠️ No Thread ID or Email ID found"); return; }
-          const w = window.open(`http://34.30.43.174:8080/commands/logs/${logId}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
+          const w = window.open(`http://ops.amari.ai/commands/logs/${logId}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
           if(w){ w.blur(); window.focus(); }
         }
       } catch(e) {
@@ -1622,7 +1622,7 @@
       buildClientDropdowns();
       document.getElementById("customFileInput").addEventListener("keydown",e=>{ if(e.key==="Enter")addCustomFile(); if(e.key==="Escape")document.getElementById("customInputRow").style.display="none"; });
       document.addEventListener("click",e=>{ if(!e.target.closest(".shipment-wrapper"))document.getElementById("historyDropdown").classList.remove("show"); if(!e.target.closest(".custom-dropdown"))document.querySelectorAll(".dropdown-panel").forEach(p=>p.style.display="none"); if(!e.target.closest(".settings-toggle"))document.querySelector(".settings-panel").classList.remove("active"); });
-      document.getElementById("shipmentInput").addEventListener("click",function(e){ if(e.ctrlKey||e.metaKey){const id=getShipmentId();if(!id)return;window.open(`http://34.30.43.174:8080/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank");} });
+      document.getElementById("shipmentInput").addEventListener("click",function(e){ if(e.ctrlKey||e.metaKey){const id=getShipmentId();if(!id)return;window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank");} });
       document.querySelectorAll("[data-template]").forEach(item=>{ item.addEventListener("click",function(){ const el=document.getElementById("templateSelect"); el.value=this.textContent.trim();el.setAttribute("data-value",this.getAttribute("data-template")); document.getElementById("templateDropdown").style.display="none";autofillTemplateJSON(); }); });
 
       renderC4History();
