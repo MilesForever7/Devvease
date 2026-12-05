@@ -3,148 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevEase.io</title>
-
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>DevEase — Obsidian</title>
 
   <style>
-    /* ── DESIGN SYSTEM & THEMING (DIWALI EDITION) ── */
     :root {
-      /* LIGHT MODE: Warm Silk, Marigold & Crimson */
-      --bg-color: #FFFDF7;
-      --bg-gradient: radial-gradient(circle at top center, #FFFFFF, #FFFDF7, #FEF3C7);
-      --surface: #FFFFFF;
-      --surface-alt: #FEF3C7;
-      --surface-hover: #FDF6E3;
-
-      --border: #FCD34D;
-      --border-focus: #EA580C;
-
-      --text-main: #451A03;
-      --text-muted: #92400E;
-
-      --btn-primary-bg: #DC2626;
-      --btn-primary-text: #FFFFFF;
-      --btn-primary-hover: #B91C1C;
-
-      --btn-secondary-bg: #FEF3C7;
-      --btn-secondary-text: #78350F;
-      --btn-secondary-hover: #FDE68A;
-
-      --btn-danger-bg: #FFE4E6;
-      --btn-danger-text: #E11D48;
-      --success-bg: #DCFCE7;
-      --success-text: #15803D;
-      --info-bg: #FEF3C7;
-      --info-text: #B45309;
-      --warn-bg: #FFEDD5;
-      --warn-text: #C2410C;
-
-      --shadow-soft: 0 12px 32px rgba(234, 88, 12, 0.08);
-      --shadow-hover: 0 16px 40px rgba(220, 38, 38, 0.15);
-
-      --radius-lg: 20px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    body.dark-mode {
-      /* DARK MODE: Deep Festive Night Sky & Radiating Gold */
-      --bg-color: #0B0614;
-      --bg-gradient: radial-gradient(circle at top center, #24123D, #0B0614, #040108);
-      --surface: #1B102E;
-      --surface-alt: #2D1A4A;
-      --surface-hover: #261640;
-
-      --border: #581C87;
-      --border-focus: #F59E0B;
-
-      --text-main: #FEF3C7;
-      --text-muted: #FBBF24;
-
-      --btn-primary-bg: #EA580C;
-      --btn-primary-text: #FFFFFF;
-      --btn-primary-hover: #C2410C;
-
-      --btn-secondary-bg: #2D1A4A;
-      --btn-secondary-text: #FDE68A;
-      --btn-secondary-hover: #4C1D95;
-
-      --btn-danger-bg: #450A0A;
-      --btn-danger-text: #FCA5A5;
-      --success-bg: #064E3B;
-      --success-text: #86EFAC;
-      --info-bg: #2E1065;
-      --info-text: #FDE68A;
-      --warn-bg: #431407;
-      --warn-text: #FDBA74;
-
-      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.65);
-      --shadow-hover: 0 16px 40px rgba(245, 158, 11, 0.25);
-    }
-
+      color-scheme:light; --bg-color:#f5f5f8; --bg-gradient:#f5f5f8; --surface:#ffffff; --surface-alt:#f1f0f6; --surface-hover:#eae7f5; --border:#dcdce5; --border-focus:#6e56cf; --text-main:#24232d; --text-muted:#656373; --btn-primary-bg:#6246cc; --btn-primary-text:#fff; --btn-primary-hover:#5336b7; --btn-secondary-bg:#eeedf4; --btn-secondary-text:#393747; --btn-secondary-hover:#e1deed; --btn-danger-bg:#fbe9ed; --btn-danger-text:#a92d48; --success-bg:#e1f5eb; --success-text:#166e49; --info-bg:#eee9ff; --info-text:#5b43a7; --warn-bg:#fff0d8; --warn-text:#8a510b; --shadow-soft:0 1px 3px #17122608; --shadow-hover:0 8px 26px #17122616; --radius-lg:14px; --radius-md:8px; --radius-sm:6px; --transition:background .16s,border-color .16s,color .16s,box-shadow .16s; }
+    body.dark-mode { color-scheme:dark; --bg-color:#0d0e12; --bg-gradient:#0d0e12; --surface:#15161c; --surface-alt:#1b1c24; --surface-hover:#22232e; --border:#2b2c37; --border-focus:#a18bfa; --text-main:#ececf2; --text-muted:#a0a1b3; --btn-primary-bg:#a28af9; --btn-primary-text:#171122; --btn-primary-hover:#b7a3ff; --btn-secondary-bg:#22232c; --btn-secondary-text:#dddde8; --btn-secondary-hover:#30313e; --btn-danger-bg:#30202a; --btn-danger-text:#f4a7b5; --success-bg:#143328; --success-text:#8ce0b6; --info-bg:#252039; --info-text:#c6b5ff; --warn-bg:#35291a; --warn-text:#f4ca83; --shadow-soft:0 2px 5px #0002; --shadow-hover:0 10px 28px #0005; }
     /* ── GLOBAL RESETS & BASE ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg-gradient);
       background-attachment: fixed;
-      font-family: 'Outfit', sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text-main);
       min-height: 100vh;
       padding: 3rem 2rem;
       transition: background 0.5s ease, color 0.5s ease;
       overflow-x: hidden;
-    }
-
-    /* ── MARIGOLD GARLAND (TORAN) ── */
-    .toran-garland {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 42px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='42' viewBox='0 0 120 42'%3E%3Cpath d='M0,0 Q30,42 60,0 Q90,42 120,0' fill='none' stroke='%23EA580C' stroke-width='3' opacity='0.85'/%3E%3Ccircle cx='30' cy='21' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='30' cy='21' r='3.5' fill='%23DC2626'/%3E%3Ccircle cx='90' cy='21' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='90' cy='21' r='3.5' fill='%23DC2626'/%3E%3Cpath d='M60,0 L53,16 L67,16 Z' fill='%2316A34A'/%3E%3C/svg%3E");
-      background-repeat: repeat-x;
-      z-index: 999;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
-    }
-
-    /* ── FLOATING SPARKS & EMBERS ── */
-    .sparks-container {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .spark {
-      position: absolute;
-      bottom: -10%;
-      width: 4px;
-      height: 4px;
-      background: var(--border-focus);
-      border-radius: 50%;
-      box-shadow: 0 0 10px 2px var(--border-focus);
-      opacity: 0;
-      animation: floatSpark linear infinite;
-    }
-    .spark:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; }
-    .spark:nth-child(2) { left: 24%; animation-duration: 13s; animation-delay: 2s; width: 6px; height: 6px; }
-    .spark:nth-child(3) { left: 45%; animation-duration: 10s; animation-delay: 4.5s; width: 3px; height: 3px; }
-    .spark:nth-child(4) { left: 68%; animation-duration: 12s; animation-delay: 1.5s; width: 5px; height: 5px; }
-    .spark:nth-child(5) { left: 88%; animation-duration: 15s; animation-delay: 3s; width: 4px; height: 4px; }
-
-    @keyframes floatSpark {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      20% { opacity: 0.85; }
-      50% { transform: translateY(-50vh) translateX(25px); opacity: 1; }
-      80% { opacity: 0.8; }
-      100% { transform: translateY(-110vh) translateX(-25px); opacity: 0; }
     }
 
     /* ── AUTH OVERLAY ── */
@@ -159,7 +34,7 @@
       border-radius: var(--radius-lg); padding: 3.5rem 3rem; width: 400px;
       box-shadow: 0 24px 64px rgba(0,0,0,0.5); text-align: center;
     }
-    .auth-logo { font-family: 'Lora', serif; font-size: 2.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+    .auth-logo { font-family: inherit; font-size: 2.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -0.5px; }
     .auth-sub { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2.5rem; }
     .auth-label { display: block; text-align: left; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.5rem; }
     .auth-input { width: 100%; padding: 1rem 1.2rem; background: var(--bg-color); border: 2px solid var(--border); border-radius: var(--radius-md); color: var(--text-main); font-size: 1rem; font-family: inherit; outline: none; transition: var(--transition); margin-bottom: 1.5rem; }
@@ -169,137 +44,6 @@
     .auth-error { font-size: 0.85rem; color: var(--btn-danger-text); margin-top: 1rem; min-height: 1.2em; font-weight: 500; }
     .auth-shake { animation: authShake 0.4s ease; }
     @keyframes authShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
-
-    /* ── CLEAN HEADER WITH DIWALI FIRECRACKER EASTER EGG ── */
-    .header { 
-      text-align: center; 
-      margin-bottom: 3.5rem; 
-      display: flex; 
-      justify-content: center; 
-      position: relative; 
-      z-index: 20; 
-    }
-
-    .brand-container {
-      position: relative;
-      display: inline-block;
-      cursor: pointer;
-      padding: 10px 24px;
-    }
-
-    .brand-text {
-      font-family: 'Lora', serif;
-      font-size: 3.2rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -1px;
-      user-select: none;
-      transition: color 0.3s ease, text-shadow 0.3s ease;
-      position: relative;
-      z-index: 5;
-    }
-
-    /* ── FIREWORK WRAPPER & COMPONENTS ── */
-    .firework-wrapper {
-      position: absolute;
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 440px;
-      height: 440px;
-      pointer-events: none;
-      z-index: 30; /* Elevated above DevEase text to ensure complete visibility */
-    }
-
-    /* 1. Rocket */
-    .rocket {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) translateY(180px);
-      width: 18px;
-      height: 48px;
-      opacity: 0;
-    }
-    .rocket-body { fill: #DC2626; stroke: #FDE047; stroke-width: 1.5; }
-    .rocket-tail { fill: #F59E0B; animation: tailFlicker 0.1s infinite alternate; }
-    @keyframes tailFlicker {
-      0% { transform: scaleY(1); opacity: 1; }
-      100% { transform: scaleY(1.35); opacity: 0.7; }
-    }
-
-    /* 2. Explosion Sparks */
-    .explosion-sparks {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 100%;
-      height: 100%;
-      transform: translate(-50%, -50%);
-    }
-    .spark-line {
-      transform-origin: 220px 220px;
-      transform: scale(0);
-      opacity: 0;
-    }
-
-    /* 3. The "HAPPY DIWALI" Sign */
-    .diwali-greeting {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      font-family: 'Lora', serif;
-      font-weight: 700;
-      font-size: 2.1rem;
-      color: #FFFDF0;
-      text-shadow: 0 0 15px #F59E0B, 0 0 30px #EA580C, 0 0 50px #DC2626;
-      white-space: nowrap;
-      opacity: 0;
-      z-index: 40;
-    }
-
-    /* ── HOVER ANIMATION SEQUENCE ── */
-    .brand-container:hover .rocket {
-      animation: rocketLaunch 0.42s ease-in forwards;
-    }
-    @keyframes rocketLaunch {
-      0% { transform: translateX(-50%) translateY(180px); opacity: 1; }
-      85% { transform: translateX(-50%) translateY(60px); opacity: 1; }
-      100% { transform: translateX(-50%) translateY(0px); opacity: 0; }
-    }
-
-    .brand-container:hover .spark-line {
-      animation: sparkBlast 0.85s cubic-bezier(0.1, 1, 0.3, 1) forwards;
-      animation-delay: 0.38s;
-    }
-    @keyframes sparkBlast {
-      0% { transform: scale(0.1); opacity: 1; stroke-width: 7; }
-      50% { opacity: 1; }
-      100% { transform: scale(1.45); opacity: 0; stroke-width: 1; }
-    }
-
-    .brand-container:hover .diwali-greeting {
-      animation: greetingPop 2.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-      animation-delay: 0.42s;
-    }
-    @keyframes greetingPop {
-      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-      18% { transform: translate(-50%, -60%) scale(1.15); opacity: 1; }
-      80% { transform: translate(-50%, -75%) scale(1); opacity: 1; }
-      100% { transform: translate(-50%, -90%) scale(0.8); opacity: 0; }
-    }
-
-    .brand-container:hover .brand-text {
-      animation: logoGlow 2.6s ease forwards;
-      animation-delay: 0.38s;
-    }
-    @keyframes logoGlow {
-      0% { color: var(--text-main); text-shadow: none; }
-      18% { color: #FFF; text-shadow: 0 0 20px #F59E0B, 0 0 40px #EA580C, 0 0 65px #DC2626; }
-      80% { color: var(--text-main); text-shadow: 0 0 14px rgba(245, 158, 11, 0.5); }
-      100% { color: var(--text-main); text-shadow: none; }
-    }
 
     /* ── TOGGLES (Theme & Settings) ── */
     .mode-toggle, .settings-toggle { position: fixed; right: 2rem; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
@@ -356,7 +100,7 @@
 
     .card-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.4rem; padding-bottom: 1rem; border-bottom: 2px dashed var(--border); }
     .card-icon { width: 42px; height: 42px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--text-main); flex-shrink: 0; }
-    .card-title { font-family: 'Lora', serif; font-weight: 600; font-size: 1.3rem; color: var(--text-main); letter-spacing: -0.01em; }
+    .card-title { font-family: inherit; font-weight: 600; font-size: 1.3rem; color: var(--text-main); letter-spacing: -0.01em; }
 
     .field-group { margin-bottom: 1.25rem; }
     .field-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
@@ -366,9 +110,9 @@
       width: 100%; border-radius: var(--radius-md); font-family: inherit; background: var(--bg-color); color: var(--text-main);
       border: 2px solid var(--border); transition: var(--transition); outline: none; font-size: 0.95rem;
     }
-    .autofill-box select { padding: 0.75rem 1rem; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%23B45309' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
-    .autofill-box input[type="text"] { padding: 0.75rem 1rem; font-family: 'Fira Code', monospace; }
-    .autofill-box textarea { padding: 1rem; font-family: 'Fira Code', monospace; font-size: 0.85rem; resize: none; line-height: 1.6; }
+    .autofill-box select { padding: 0.75rem 1rem; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%239798a9' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .autofill-box input[type="text"] { padding: 0.75rem 1rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .autofill-box textarea { padding: 1rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; resize: none; line-height: 1.6; }
     .autofill-box select:focus, .autofill-box input[type="text"]:focus, .autofill-box textarea:focus { border-color: var(--border-focus); background: var(--surface); box-shadow: 0 0 0 4px var(--surface-hover); }
     .textarea-sm { height: 90px; } .textarea-md { height: 140px; } .textarea-lg { height: 180px; }
 
@@ -389,7 +133,7 @@
     .custom-dropdown { position: relative; width: 100%; z-index: 100; }
     .dropdown-trigger { position: relative; width: 100%; }
     .dropdown-trigger input { width: 100%; cursor: pointer; padding-right: 2.5rem !important; }
-    .dropdown-trigger::after { content: ''; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%23B45309' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: contain; pointer-events: none; }
+    .dropdown-trigger::after { content: ''; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%239798a9' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: contain; pointer-events: none; }
     .dropdown-panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 460px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem; box-shadow: var(--shadow-hover); grid-template-columns: 1fr 1fr; gap: 1.5rem; max-height: 320px; overflow-y: auto; z-index: 9999; }
     .dropdown-panel.single-col { grid-template-columns: 1fr; width: 100%; }
     .dropdown-panel.show { display: grid; animation: dropFade 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -397,7 +141,7 @@
 
     .dropdown-column div { padding: 0.6rem 0.8rem; cursor: pointer; border-radius: var(--radius-sm); font-size: 0.9rem; transition: var(--transition); color: var(--text-main); font-weight: 400; }
     .dropdown-column div:hover { background: var(--surface-hover); color: var(--border-focus); font-weight: 600; padding-left: 1rem; }
-    .dropdown-title { font-family: 'Lora', serif; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; padding: 0.2rem 0.8rem; border-bottom: 1px dashed var(--border); }
+    .dropdown-title { font-family: inherit; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; padding: 0.2rem 0.8rem; border-bottom: 1px dashed var(--border); }
     .dropdown-row { display: flex; gap: 0.75rem; }
     .dropdown-row .custom-dropdown { flex: 1; min-width: 0; }
 
@@ -413,7 +157,7 @@
     .status-bar.info { background: var(--info-bg); color: var(--info-text); border-color: currentColor; }
     .status-bar.warn { background: var(--warn-bg); color: var(--warn-text); border-color: currentColor; }
 
-    .smart-paste-area { width: 100%; min-height: 80px; padding: 1rem; border: 2px dashed var(--border); border-radius: var(--radius-md); font-family: 'Fira Code', monospace; font-size: 0.85rem; background: var(--bg-color); color: var(--text-muted); resize: none; line-height: 1.6; transition: var(--transition); }
+    .smart-paste-area { width: 100%; min-height: 80px; padding: 1rem; border: 2px dashed var(--border); border-radius: var(--radius-md); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; background: var(--bg-color); color: var(--text-muted); resize: none; line-height: 1.6; transition: var(--transition); }
     .smart-paste-area:focus { border-color: var(--border-focus); border-style: solid; outline: none; background: var(--surface); color: var(--text-main); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
 
     .detected-pills { 
@@ -440,7 +184,7 @@
     .sheet-check-row .field-label { margin-bottom: 0; cursor: pointer; text-transform: none; font-size: 0.85rem; letter-spacing: normal; font-weight: 600; }
 
     .custom-input-row { display: flex; gap: 0.5rem; }
-    .custom-input-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: 'Fira Code', monospace; outline: none; background: var(--surface); color: var(--text-main); min-width: 0; }
+    .custom-input-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; outline: none; background: var(--surface); color: var(--text-main); min-width: 0; }
     .custom-input-row input:focus { border-color: var(--border-focus); }
     .custom-input-row button { padding: 0.5rem 1rem; background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
     .custom-input-row button:hover { background: var(--btn-primary-hover); }
@@ -449,7 +193,7 @@
     .shipment-wrapper { position: relative; }
     .history-dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-hover); z-index: 500; overflow: hidden; }
     .history-dropdown.show { display: block; animation: dropFade 0.15s ease; }
-    .history-item { padding: 0.75rem 1rem; font-size: 0.85rem; font-family: 'Fira Code', monospace; cursor: pointer; color: var(--text-main); display: flex; align-items: center; gap: 0.75rem; transition: var(--transition); border-bottom: 1px solid var(--bg-color); }
+    .history-item { padding: 0.75rem 1rem; font-size: 0.85rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; cursor: pointer; color: var(--text-main); display: flex; align-items: center; gap: 0.75rem; transition: var(--transition); border-bottom: 1px solid var(--bg-color); }
     .history-item:last-child { border-bottom: none; }
     .history-item:hover { background: var(--surface-hover); padding-left: 1.25rem; }
     .history-item .hist-id { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -466,7 +210,7 @@
     .c4-hist-item:last-child { border-bottom: none; }
     .c4-hist-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; cursor: pointer; transition: var(--transition); }
     .c4-hist-row:hover { background: var(--surface-hover); }
-    .c4-hist-id { flex: 1; font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--text-main); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .c4-hist-id { flex: 1; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; color: var(--text-main); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .c4-hist-client { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 999px; flex-shrink: 0; }
     .c4-hist-arrow { font-size: 0.7rem; color: var(--text-muted); flex-shrink: 0; transition: transform 0.3s; }
     .c4-hist-item.open .c4-hist-arrow { transform: rotate(90deg); }
@@ -474,7 +218,7 @@
     .c4-hist-remove:hover { color: var(--btn-danger-text); background: var(--btn-danger-bg); }
     .c4-hist-preview { display: none; padding: 1rem; background: var(--surface); border-top: 1px dashed var(--border); }
     .c4-hist-item.open .c4-hist-preview { display: block; animation: dropFade 0.2s ease; }
-    .c4-hist-json { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--text-muted); white-space: pre; overflow-x: auto; margin-bottom: 0.75rem; line-height: 1.6; }
+    .c4-hist-json { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.8rem; color: var(--text-muted); white-space: pre; overflow-x: auto; margin-bottom: 0.75rem; line-height: 1.6; }
     .c4-hist-copy { padding: 0.4rem 0.8rem; background: var(--btn-secondary-bg); color: var(--btn-secondary-text); border: none; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
     .c4-hist-copy:hover { background: var(--btn-secondary-hover); }
 
@@ -497,21 +241,26 @@
       .firework-wrapper { width: 320px; height: 320px; top: -110px; }
       .diwali-greeting { font-size: 1.5rem; }
     }
+
+    /* OBSIDIAN / visual system */
+    body{padding:0 32px 24px; font-size:14px; background:var(--bg-color)}
+    .header{max-width:1560px;margin:0 auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:16px;padding-right:52px;position:relative;z-index:300}
+    .brand-container{display:flex;align-items:center;gap:12px}.brand-mark{border:1px solid var(--border);background:var(--surface);color:var(--border-focus);border-radius:10px;padding:6px;display:grid;place-items:center;cursor:pointer}.brand-mark:hover{border-color:var(--border-focus)}
+    .brand-text{font-size:23px;font-weight:730;letter-spacing:-1px;line-height:1.15}.brand-text span{color:var(--text-muted);font-weight:400}.brand-sub{font:9px "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;color:var(--text-muted);margin-top:5px}
+    .header-tools{display:flex;gap:20px;align-items:center}.env-control{display:flex;align-items:center;gap:9px}.env-control label{font-size:10px;color:var(--text-muted);letter-spacing:.09em;font-weight:700}.env-control select{background:var(--surface-alt);color:var(--border-focus);border:1px solid var(--border);padding:8px 10px;border-radius:7px;font:600 12px monospace}.prod-mode .env-control select{color:var(--warn-text);border-color:var(--warn-text)}
+    .mode-toggle{position:static;flex-direction:row;gap:8px;transform:none}.mode-toggle label{width:53px;height:28px;border-width:1px;padding:4px 6px}.mode-toggle .ball{width:18px;height:18px;left:4px;top:4px}.mode-toggle input:checked+label .ball{transform:translateX(25px)}.mode-toggle .diya-icon,.mode-toggle .firework-icon{font-size:14px}.vibe{font-size:10px;letter-spacing:.05em}.settings-toggle{top:22px;right:32px}.settings-toggle button{width:36px;height:36px;border-radius:8px;border-width:1px}.settings-panel{top:65px;right:0}.settings-toggle button:hover,.mode-toggle label:hover{box-shadow:none;transform:none}
+    .workspace-intro{max-width:1560px;margin:26px auto 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.workspace-intro h1{font-size:25px;font-weight:650;letter-spacing:-.7px}.workspace-intro p{color:var(--text-muted);font-size:13px;margin-top:5px}.release-tag{font:10px monospace;color:var(--text-muted);letter-spacing:.07em;white-space:nowrap}
+    .container,.smart-row{gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.autofill-box{padding:18px;min-width:0;border-width:1px;box-shadow:none;gap:0}.autofill-box:hover{transform:none;box-shadow:none;border-color:var(--border)}.autofill-box:focus-within{border-color:var(--border-focus)}
+    .card-header{gap:10px;border-bottom:1px solid var(--border);padding-bottom:13px;margin-bottom:17px}.card-icon{width:34px;height:34px;border-radius:8px;color:var(--border-focus);background:var(--surface-alt)}.card-icon svg{width:19px;height:19px}.card-heading{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.card-title{font-size:15px;font-weight:650;letter-spacing:-.25px}.endpoint{font:10px "SFMono-Regular",Consolas,monospace;color:var(--text-muted);overflow-wrap:anywhere}.card-number{color:var(--text-muted);font:11px monospace;align-self:flex-start}
+    .field-group{margin-bottom:13px}.field-label{font-size:10px;letter-spacing:.075em;margin-bottom:6px}.autofill-box select,.autofill-box input[type=text],.autofill-box textarea{border-width:1px;font-size:13px}.autofill-box select,.autofill-box input[type=text]{padding:10px 11px}.autofill-box textarea{font-size:12px;padding:12px;line-height:1.6;resize:vertical;min-height:90px}.autofill-box textarea[readonly]{background:var(--bg-color);color:var(--text-main);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;tab-size:2}.textarea-md{height:152px}.textarea-lg{height:180px}.smart-paste-area{border-style:solid!important;min-height:110px}.btn{padding:10px 12px;font-size:12px;border:1px solid transparent}.btn-secondary{border-color:var(--border)}.btn-primary:hover{transform:none;box-shadow:none}.btn-row{gap:7px;margin-top:8px}.btn-row .btn{min-width:0}.status-bar{margin-top:6px;min-height:0;padding:8px 10px;font-size:11px;display:none}.status-bar.show{display:flex}.detected-pills{min-height:0}.pill{font-size:11px;border:none;padding:5px 8px}.skip-section{padding:10px;gap:8px;margin-bottom:12px;border-width:1px}.skip-pill{font-size:11px;padding:4px 8px;border-width:1px}.skip-row{gap:5px}.sheet-check-row .field-label{font-size:11px}.c4-history{margin-top:15px;border-width:1px}.c4-history-header{border-bottom:1px solid var(--border);padding:10px}.c4-history-title{font-size:10px}.c4-hist-row{padding:9px;gap:5px}.c4-hist-id,.c4-hist-json{font-size:11px}.c4-hist-client{font-size:10px}.c4-history-empty{font-size:11px}.dropdown-panel{max-width:min(460px,85vw);border-width:1px;gap:8px}.dropdown-column div{font-size:12px}.dropdown-title{font-size:11px}.auth-card{max-width:calc(100% - 32px);border-width:1px;padding:32px}.auth-logo{font-size:29px;font-weight:700}.auth-sub{font-size:10px}.auth-input{border-width:1px}.auth-btn:hover{transform:none}#authOverlay{background:#0d0e12d9}#authOverlay.hidden{visibility:hidden}.footer{max-width:1560px;margin:20px auto 0;display:flex;justify-content:space-between;gap:12px;color:var(--text-muted);font-size:11px;border-top:1px solid var(--border);padding-top:14px}
+    .midnight-mode{--border-focus:#62e4d6!important;--btn-primary-bg:#62e4d6!important;--btn-primary-text:#072a27!important;--info-text:#a4fff2!important;--info-bg:#163632!important}.midnight-mode .brand-mark{box-shadow:0 0 22px #62e4d640}.midnight-mode .brand-sub::after{content:' / MIDNIGHT'}
+    @media(min-width:1101px){.smart-row>.autofill-box{min-height:510px}}
+    @media(max-width:1100px){.container,.smart-row{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-toggle{right:32px}}
+    @media(max-width:768px){body{padding:0 14px 20px}.header{flex-wrap:wrap;padding:14px 42px 14px 0;gap:12px}.header-tools{gap:12px}.settings-toggle{top:18px;right:14px;transform:none}.settings-panel{right:0}.mode-toggle{transform:none}.container,.smart-row{grid-template-columns:minmax(0,1fr);margin-top:0;gap:12px}.workspace-intro{margin:20px 0 16px;align-items:flex-start}.release-tag{display:none}.btn-row{flex-direction:row}.dropdown-panel{width:100%;grid-template-columns:1fr}.footer{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body class="dark-mode">
-
-  <!-- Festive Top Garland -->
-  <div class="toran-garland"></div>
-
-  <!-- Ambient Floating Embers -->
-  <div class="sparks-container">
-    <div class="spark"></div>
-    <div class="spark"></div>
-    <div class="spark"></div>
-    <div class="spark"></div>
-    <div class="spark"></div>
-  </div>
 
   <div id="authOverlay">
     <div class="auth-card">
@@ -524,52 +273,19 @@
     </div>
   </div>
 
-  <div class="mode-toggle">
-    <input type="checkbox" id="themeSwitch" onchange="toggleTheme()" checked />
-    <label for="themeSwitch"><span class="diya-icon">🪔</span><span class="firework-icon">🎆</span><div class="ball"></div></label>
-    <span class="vibe">Festive</span>
-  </div>
-
-  <!-- Clean Header with Rocket & Firecracker Blast Easter Egg -->
-  <div class="header">
+  <header class="header">
     <div class="brand-container" id="brandContainer">
-      <div class="firework-wrapper">
-        <!-- The Rocket -->
-        <svg class="rocket" viewBox="0 0 24 60">
-          <polygon class="rocket-tail" points="6,45 12,60 18,45" />
-          <path class="rocket-body" d="M12,0 L20,15 L20,40 L4,40 L4,15 Z" />
-          <polygon fill="#F59E0B" points="4,25 0,45 4,40" />
-          <polygon fill="#F59E0B" points="20,25 24,45 20,40" />
-        </svg>
-
-        <!-- Spark Blast -->
-        <svg class="explosion-sparks" viewBox="0 0 440 440">
-          <g stroke-linecap="round">
-            <line class="spark-line" x1="220" y1="220" x2="220" y2="20" stroke="#FDE047" />
-            <line class="spark-line" x1="220" y1="220" x2="420" y2="220" stroke="#EA580C" />
-            <line class="spark-line" x1="220" y1="220" x2="220" y2="420" stroke="#DC2626" />
-            <line class="spark-line" x1="220" y1="220" x2="20" y2="220" stroke="#FDE047" />
-            <line class="spark-line" x1="220" y1="220" x2="361" y2="79" stroke="#DC2626" />
-            <line class="spark-line" x1="220" y1="220" x2="361" y2="361" stroke="#FDE047" />
-            <line class="spark-line" x1="220" y1="220" x2="79" y2="361" stroke="#EA580C" />
-            <line class="spark-line" x1="220" y1="220" x2="79" y2="79" stroke="#EA580C" />
-            <line class="spark-line" x1="220" y1="220" x2="275" y2="110" stroke="#FFF" />
-            <line class="spark-line" x1="220" y1="220" x2="330" y2="275" stroke="#FDE047" />
-            <line class="spark-line" x1="220" y1="220" x2="165" y2="330" stroke="#FFF" />
-            <line class="spark-line" x1="220" y1="220" x2="110" y2="165" stroke="#FDE047" />
-          </g>
-        </svg>
-
-        <!-- Uncovered Happy Diwali Greeting Layer -->
-        <div class="diwali-greeting">✨ HAPPY DIWALI ✨</div>
-      </div>
-
-      <span class="brand-text">DevEase.io</span>
+      <button class="brand-mark" id="brandMark" aria-label="DevEase brand" title="DevEase"><svg viewBox="0 0 32 32" width="32" height="32" fill="none"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="currentColor" opacity=".18"/><path d="m16 3 12 7-12 7-12-7 12-7Zm12 7v12l-12 7V17M4 10v12l12 7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10 13 6 3.5 6-3.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div><div class="brand-text">DevEase<span>.io</span></div><div class="brand-sub">OPERATIONS CONSOLE / OBSIDIAN</div></div>
     </div>
-  </div>
-
+    <div class="header-tools">
+      <div class="env-control"><label for="configSet">CONFIG SET</label><select id="configSet" onchange="refreshConfig()"><option value="dev">DEV</option><option value="prod">PROD</option></select></div>
+      <div class="mode-toggle"><input type="checkbox" id="themeSwitch" onchange="toggleTheme()" checked/><label for="themeSwitch" aria-label="Toggle dark mode"><span class="diya-icon">☀</span><span class="firework-icon">☾</span><div class="ball"></div></label><span class="vibe">Dark</span></div>
+    </div>
+  </header>
+  <div class="workspace-intro"><div><h1>Workspace</h1><p>Generate operator requests. Review, copy, execute in your API console.</p></div><span class="release-tag">API CONTRACT · V2</span></div>
   <div class="settings-toggle">
-    <button onclick="toggleSettings()">⚙️</button>
+    <button onclick="toggleSettings()" title="Preferences" aria-label="Preferences">⚙</button>
     <div class="settings-panel">
       <div class="section-title">Preferences</div>
       <div class="section-title" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top:1rem;">Auto-Copy on Detection</div>
@@ -587,8 +303,7 @@
 
     <div class="autofill-box">
       <div class="card-header">
-        <div class="card-icon">🪔</div>
-        <span class="card-title">Run Entry</span>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></div><div class="card-heading"><span class="card-title">Run Entry</span><span class="endpoint" id="runEndpoint">fill-entry-platform</span></div><span class="card-number">01</span>
       </div>
       <div class="field-group">
         <label class="field-label">Mode</label>
@@ -621,15 +336,13 @@
         <button class="btn btn-primary btn-full" onclick="copyAutoFilled(this)">Copy JSON</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="openTransworldLogs()">Transworld Logs</button>
-        <button class="btn btn-secondary" onclick="openPlatformLogs()">Platform Logs</button>
+        <button class="btn btn-secondary" onclick="openPlatformLogs()">Shipment Logs</button><button class="btn btn-secondary" onclick="openResponseLog()">Response Log</button>
       </div>
     </div>
 
     <div class="autofill-box">
       <div class="card-header">
-        <div class="card-icon">✉</div>
-        <span class="card-title">Message Template</span>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></div><div class="card-heading"><span class="card-title">Message Template</span><span class="endpoint" id="replyEndpoint">send-reply</span></div><span class="card-number">02</span>
       </div>
       <div class="field-group">
         <label class="field-label">Client & Error Type</label>
@@ -682,8 +395,7 @@
 
     <div class="autofill-box">
       <div class="card-header">
-        <div class="card-icon">{}</div>
-        <span class="card-title">YAML to JSON</span>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg></div><div class="card-heading"><span class="card-title">YAML to JSON</span><span class="endpoint" id="yamlEndpoint">LOCAL CONVERTER</span></div><span class="card-number">03</span>
       </div>
       <div class="field-group">
         <label class="field-label">YAML Input</label>
@@ -704,8 +416,7 @@
 
       <div class="autofill-box">
         <div class="card-header">
-          <div class="card-icon">⚡</div>
-          <span class="card-title">Smart Paste — Fill Entry</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></div><div class="card-heading"><span class="card-title">Smart Paste — Fill Entry</span><span class="endpoint" id="smartFillEndpoint">fill-entry-platform</span></div><span class="card-number">04</span>
         </div>
         <div class="field-group">
           <label class="field-label">Paste Alert Text</label>
@@ -732,8 +443,7 @@
 
       <div class="autofill-box">
         <div class="card-header">
-          <div class="card-icon">🔍</div>
-          <span class="card-title">Smart Paste — Get Extraction</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></div><div class="card-heading"><span class="card-title">Smart Paste — Get Extraction</span><span class="endpoint" id="extractEndpoint">get-email-extraction-platform</span></div><span class="card-number">05</span>
         </div>
         <div class="skip-section">
           <div class="skip-row">
@@ -763,7 +473,7 @@
         <div id="smartStatus2" class="status-bar" style="margin-top:0.75rem"></div>
         <div class="field-group" style="margin-top:1rem">
           <label class="field-label">Output JSON</label>
-          <textarea id="smartJsonBox2" class="textarea-md" readonly placeholder="JSON will appear here…"></textarea>
+          <textarea id="smartJsonBox2" class="textarea-lg" style="height:210px" readonly placeholder="JSON will appear here…"></textarea>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="copySmartJSON2(this)">Copy JSON</button>
@@ -780,8 +490,7 @@
 
       <div class="autofill-box">
         <div class="card-header">
-          <div class="card-icon">💬</div>
-          <span class="card-title">Smart Message</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.4-.7L4 20l1.2-4.2A8 8 0 1 1 20 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg></div><div class="card-heading"><span class="card-title">Smart Message</span><span class="endpoint" id="smartReplyEndpoint">send-reply</span></div><span class="card-number">06</span>
         </div>
         <div class="field-group">
           <label class="field-label">Paste Slack Alert</label>
@@ -820,55 +529,65 @@
 
     </div>
   </div>
-  <div id="toast"></div>
+  <footer class="footer"><span>DevEase / Obsidian</span><span>Local JSON generator · No requests sent</span></footer><div id="toast" role="status"></div>
 
   <script>
     // ══════════════════════════════════════════════════════
     //  CENTRALIZED DATA DICTIONARY
     // ══════════════════════════════════════════════════════
-    const DEFAULT_ROOT = "/home/dev/parse_api/amari/apps/customs_assistant";
-    const GHY_ROOT = "/home/dev/parse_api/amari/apps/customs_assistant";
 
     const CLIENT_DATA = [
-      { id: "guardian",      name: "Guardian",      category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/guardian-customs.yaml",            aliases: ["guardian", "guardian-customs"] },
-      { id: "ilogix",        name: "Ilogix",        category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/ilogix.yaml",                      aliases: ["ilogix"] },
-      { id: "ever",          name: "Ever",          category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/ever-customs.yaml",                aliases: ["ever", "ever-customs"] },
-      { id: "whitzard",      name: "Whitzard",      category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/whitzard-customs.yaml",            aliases: ["whitzard", "whitzard-customs"] },
-      { id: "jl",            name: "JL",            category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/jl-customs-service-2-1.yaml",      aliases: ["jl", "jl-customs", "jl-customs-service", "jl-customs-service-2", "jl-customs-service-2-1"] },
-      { id: "jtz",           name: "JTZ",           category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/jtz.yaml",                         aliases: ["jtz"] },
-      { id: "meekoo",        name: "Meekoo",        category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/meekoo.yaml",                      aliases: ["meekoo"] },
-      { id: "leesa",         name: "Leesa",         category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/leesa.yaml",                       aliases: ["leesa-chb", "leesa"] },
-      { id: "transworld",    name: "Transworld",    category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/transworld-chb.yaml",              aliases: ["transworld", "transworld-chb"] },
-      { id: "ldglobal",      name: "Ld-global",       category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/ld-global.yaml",                  aliases: ["ld-global", "ldglobal", "ld global"] },
-      { id: "jdusa",         name: "JD USA",          category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/jd-usa.yaml",                     aliases: ["jdusa", "jd-usa", "jd brush"] },
-      { id: "pinnacle",      name: "Pinnacle",        category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/pinnacle-clearing-solution.yaml", aliases: ["pinnacle", "pinnacle-clearing-solution", "pinnacle clearing"] },
-      { id: "Jaak",          name: "Jaak",            category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/jti.yaml",                         aliases: ["jaak", "jti", "jaak-transport"] },
-      { id: "Tkk",           name: "Tkk",             category: "Web Platform Main", root: DEFAULT_ROOT, config: "data/config/dev/tkk.yaml",                         aliases: ["tkk"] },
+      { id: "guardian",      name: "Guardian",      category: "Web Platform Main", customer: "guardian-customs",            aliases: ["guardian", "guardian-customs"] },
+      { id: "ilogix",        name: "Ilogix",        category: "Web Platform Main", customer: "ilogix",                      aliases: ["ilogix"] },
+      { id: "ever",          name: "Ever",          category: "Web Platform Main", customer: "ever-customs",                aliases: ["ever", "ever-customs"] },
+      { id: "whitzard",      name: "Whitzard",      category: "Web Platform Main", customer: "whitzard-customs",            aliases: ["whitzard", "whitzard-customs"] },
+      { id: "jl",            name: "JL",            category: "Web Platform Main", customer: "jl-customs-service-2-1",      aliases: ["jl", "jl-customs", "jl-customs-service", "jl-customs-service-2", "jl-customs-service-2-1"] },
+      { id: "jtz",           name: "JTZ",           category: "Web Platform Main", customer: "jtz",                         aliases: ["jtz"] },
+      { id: "meekoo",        name: "Meekoo",        category: "Web Platform Main", customer: "meekoo",                      aliases: ["meekoo", "meeko"] },
+      { id: "leesa",         name: "Leesa",         category: "Web Platform Main", customer: "leesa",                       aliases: ["leesa-chb", "leesa-chb-bruce", "leesa"] },
+      { id: "transworld",    name: "Transworld",    category: "Web Platform Main", customer: "transworld-chb",              aliases: ["transworld", "transworld-chb"] },
+      { id: "ldglobal",      name: "Ld-global",       category: "Web Platform Main", customer: "ld-global",                  aliases: ["ld-global", "ldglobal", "ld global"] },
+      { id: "jdusa",         name: "JD USA",          category: "Web Platform Main", customer: "jd-usa",                     aliases: ["jdusa", "jd-usa", "jd brush"] },
+      { id: "pinnacle",      name: "Pinnacle",        category: "Web Platform Main", customer: "pinnacle-clearing-solution", aliases: ["pinnacle", "pinnacle-clearing-solution", "pinnacle clearing"] },
+      { id: "Jaak",          name: "Jaak",            category: "Web Platform Main", customer: "jti",                         aliases: ["jaak", "jti", "jaak-transport"] },
+      { id: "Tkk",           name: "Tkk",             category: "Web Platform Main", customer: "tkk",                         aliases: ["tkk"] },
 
-      { id: "onpointhub",    name: "On Point Hub",    category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/on-point-hub.yaml",                aliases: ["on-point-hub", "onpointhub", "on point hub", "label:on-point-hub"] },
-      { id: "perennial1",    name: "Perennial",       category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/perennial-1.yaml",                aliases: ["perennial", "perennial-1"] },
-      { id: "slchbnhp",      name: "SLCHB NHP",       category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/slchb-nhp.yaml",                  aliases: ["slchb-nhp", "slchbnhp"] },
-      { id: "slchb",         name: "SLCHB",           category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/slchb.yaml",                      aliases: ["slchb"] },
-      { id: "yifangchb",     name: "Yifang CHB",      category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/yifangchb.yaml",                  aliases: ["yifangchb", "yifang", "lz management"] },
-      { id: "pieschb",       name: "Pies CHB",        category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/pieschb.yaml",                    aliases: ["pieschb", "pies"] },
-      { id: "bhchb",         name: "BH CHB",          category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/bhchb.yaml",                      aliases: ["bhchb", "bh chb"] },
-      { id: "abj",           name: "ABJ",             category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/abj.yaml",                         aliases: ["abj"] },
-      { id: "newave",        name: "Newave",          category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/newave.yaml",                      aliases: ["newave"] },
-      { id: "GHY",           name: "GHY",             category: "Web Platform",      root: GHY_ROOT,     config: "data/config/dev/ghy.yaml",                         aliases: ["ghy"] },
-      { id: "grandchb",      name: "Grand CHB",       category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/grand-chb.yaml",                  aliases: ["grand-chb", "grandchb", "grand chb"] },
-      { id: "casas",         name: "Casas",           category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/casas.yaml",                      aliases: ["casas"] },
-      { id: "crane",         name: "Crane",           category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/crane.yaml",                      aliases: ["crane"] },
-      { id: "yeschb",        name: "YesCHB",          category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/yeschb.yaml",                      aliases: ["yeschb"] },
-      { id: "prochb",        name: "ProCHB",          category: "Web Platform",      root: DEFAULT_ROOT, config: "data/config/dev/prochb.yaml",                      aliases: ["prochb"] }
+      { id: "onpointhub",    name: "On Point Hub",    category: "Web Platform",      customer: "on-point-hub",                aliases: ["on-point-hub", "onpointhub", "on point hub", "label:on-point-hub"] },
+      { id: "perennial1",    name: "Perennial",       category: "Web Platform",      customer: "perennial-1",                aliases: ["perennial", "perennial-1"] },
+      { id: "slchbnhp",      name: "SLCHB NHP",       category: "Web Platform",      customer: "slchb-nhp",                  aliases: ["slchb-nhp", "slchbnhp"] },
+      { id: "slchb",         name: "SLCHB",           category: "Web Platform",      customer: "slchb",                      aliases: ["slchb"] },
+      { id: "yifangchb",     name: "Yifang CHB",      category: "Web Platform",      customer: "yifangchb",                  aliases: ["yifangchb", "yifang", "lz management"] },
+      { id: "pieschb",       name: "Pies CHB",        category: "Web Platform",      customer: "pieschb",                    aliases: ["pieschb", "pies"] },
+      { id: "bhchb",         name: "BH CHB",          category: "Web Platform",      customer: "bhchb",                      aliases: ["bhchb", "bh chb"] },
+      { id: "abj",           name: "ABJ",             category: "Web Platform",      customer: "abj",                         aliases: ["abj"] },
+      { id: "newave",        name: "Newave",          category: "Web Platform",      customer: "newave",                      aliases: ["newave"] },
+      { id: "GHY",           name: "GHY",             category: "Web Platform",      customer: "ghy",                         aliases: ["ghy"] },
+      { id: "grandchb",      name: "Grand CHB",       category: "Web Platform",      customer: "grand-chb",                  aliases: ["grand-chb", "grandchb", "grand chb"] },
+      { id: "casas",         name: "Casas",           category: "Web Platform",      customer: "casas",                      aliases: ["casas"] },
+      { id: "crane",         name: "Crane",           category: "Web Platform",      customer: "crane",                      aliases: ["crane"] },
+      { id: "yeschb",        name: "YesCHB",          category: "Web Platform",      customer: "yeschb",                      aliases: ["yeschb"] },
+      { id: "prochb",        name: "ProCHB",          category: "Web Platform",      customer: "prochb",                      aliases: ["prochb"] }
     ];
 
     const configMap = {};
     const clientAliases = {};
     CLIENT_DATA.forEach(c => {
-      configMap[c.id] = { config: c.config, root: c.root };
-      clientAliases[c.id] = c.aliases;
+      configMap[c.id] = { customer: c.customer };
+      clientAliases[c.id] = [...new Set([...c.aliases, c.customer])];
     });
 
+    function configFields(client) { return {customer:configMap[client].customer, config_set:document.getElementById("configSet").value}; }
+    function extractionFields(client, thread, shipment, files="", sheets="", force=true, tmp=false) {
+      const base={thread_id:thread,shipment_id:shipment,...configFields(client),ignore_files_regex:files};
+      if(client === "GHY") return {...base,file_reference_number:tmp?"string":"",force_process_attachments:false,re_extract_only:false};
+      return {...base,ignore_sheets_regex:sheets,force_process_attachments:force};
+    }
+    function refreshConfig() {
+      document.body.classList.toggle("prod-mode",document.getElementById("configSet").value==="prod");
+      const old=autoCopyEnabled; autoCopyEnabled=false;
+      try { autofillJSON(); autofillTemplateJSON(); handleSmartPaste(); handleSmartPaste2(); handleSmartMessage(); }
+      finally { autoCopyEnabled=old; }
+    }
     function buildClientDropdowns() {
       const grouped = {};
       CLIENT_DATA.forEach(c => {
@@ -967,7 +686,7 @@
     const HISTORY_MAX = 5;
     function getHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch(e) { return []; } }
     function saveToHistory(id) {
-      if (!id || id.length < 10) return;
+      if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) return;
       let h = getHistory().filter(x => x !== id);
       h.unshift(id);
       if (h.length > HISTORY_MAX) h = h.slice(0, HISTORY_MAX);
@@ -990,7 +709,7 @@
     function toggleTheme() {
       document.body.classList.toggle("dark-mode");
       const isDark = document.body.classList.contains("dark-mode");
-      document.querySelector(".vibe").textContent = isDark ? "Festive" : "Daylight";
+      document.querySelector(".vibe").textContent = isDark ? "Dark" : "Light";
       document.getElementById("themeSwitch").checked = isDark;
     }
     function toggleSettings() {
@@ -1018,7 +737,9 @@
       consignee:    `Hi,\n\nThe consignee cannot be used as the Importer of Record.\n\nPlease suggest an alternative IOR.\n\nBest Regards`
     };
 
-    function openReviewLinks(shipmentId, isGHY) {
+    function openReviewLinks(shipmentId, isGHY, reviewUrl) {
+      if (!shipmentId) {showToast("No shipment ID available");return;}
+      if(reviewUrl){window.open(reviewUrl,"_blank","noopener");return;}
       if (isGHY) window.open(`https://app.amari.ai/review/${shipmentId}`, "_blank");
       else window.open(`https://app.useanchor.ai/review/${shipmentId}`, "_blank");
     }
@@ -1028,7 +749,7 @@
       if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
         e.preventDefault();
         if (!_lastCard4State) { showToast("⚠️ No shipment detected yet"); return; }
-        openReviewLinks(_lastCard4State.shipmentId, _lastCard4State.isGHY);
+        openReviewLinks(_lastCard4State.shipmentId, _lastCard4State.isGHY, _lastCard4State.reviewUrl);
         showToast(_lastCard4State.isGHY ? "🤖 Opened Amari review" : "⚓ Opened Anchor review");
       } else openFillEntryLogs();
     }
@@ -1038,7 +759,7 @@
       if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
         e.preventDefault();
         if (!_lastCard5State) { showToast("⚠️ No shipment detected yet"); return; }
-        openReviewLinks(_lastCard5State.shipmentId, _lastCard5State.isGHY);
+        openReviewLinks(_lastCard5State.shipmentId, _lastCard5State.isGHY, _lastCard5State.reviewUrl);
         showToast(_lastCard5State.isGHY ? "🤖 Opened Amari review" : "⚓ Opened Anchor review");
       } else openExtractionLogs();
     }
@@ -1049,16 +770,18 @@
       const mode   = document.getElementById("modeSelect").value;
       const box    = document.getElementById("jsonBox");
       const id     = document.getElementById("shipmentInput").value.trim();
+      document.getElementById("runEndpoint").textContent=mode==="fill"?"fill-entry-platform":client==="GHY"?"get-email-extraction-ghy":"get-email-extraction-platform";
       if (!configMap[client]) { box.value = ""; return; }
       let json;
-      if (mode === "fill") json = { shipment_id: id||"string", root_path: configMap[client].root, config_path: configMap[client].config, entry_number: "", display: ":2433.0" };
-      else json = { thread_id: "string", shipment_id: id||"string", root_path: configMap[client].root, config_path: configMap[client].config, ignore_files_regex: "", ignore_sheets_regex: "", force_process_attachments: true, display: ":2433.0" };
+      if (mode === "fill") json = { shipment_id: id||"string", ...configFields(client) };
+      else json = extractionFields(client,"string",id||"string");
       box.value = JSON.stringify(json, null, 2);
       if (id && id.length > 10) saveToHistory(id);
     }
     function getShipmentId() { const id=document.getElementById("shipmentInput").value.trim(); if(!id){showToast("⚠️ Please enter a Shipment ID first");return null;} return id; }
-    function openTransworldLogs() { const id=getShipmentId(); if(!id)return; window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/web-platform-2/docparser/customs_assistant`,"_blank"); }
-    function openPlatformLogs()   { const id=getShipmentId(); if(!id)return; window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank"); }
+    function openLogStream(id, shipment=false) { if(!id){showToast("No log ID available");return;} window.open(`https://ops.amari.ai/commands/logs/${shipment?"shipment/":""}${encodeURIComponent(id)}/stream`,"_blank","noopener"); }
+    function openResponseLog() { const raw=prompt("Paste the stream URL from the command response:"); if(!raw)return; try {const u=new URL(raw.trim()); if(u.origin!=="https://ops.amari.ai"||!/^\/commands\/logs\/.+\/stream$/.test(u.pathname))throw Error();window.open(u.href,"_blank","noopener");}catch(e){showToast("Invalid operator stream URL");} }
+    function openPlatformLogs() { const id=getShipmentId(); if(id)openLogStream(id,true); }
     function copyAutoFilled(btn)  { const box=document.getElementById("jsonBox"); if(!box.value){showToast("Nothing to copy yet");return;} box.select();document.execCommand("copy");flashBtn(btn,"Copied!"); }
 
     // ── CARD 2 ──
@@ -1071,8 +794,8 @@
       const warning = document.getElementById("stringWarning");
       if (configMap[client] && messageTemplates[type]) {
         let msg = messageTemplates[type];
-        if (str) msg = msg.replace("STRING", str);
-        box.value = JSON.stringify({ thread_id: thread||"string", root_path: configMap[client].root, config_path: configMap[client].config, message: msg }, null, 2);
+        if (str) msg = msg.replace("STRING", () => str);
+        box.value = JSON.stringify({ thread_id: thread||"string", ...configFields(client), message: msg }, null, 2);
         warning.classList.toggle("show", box.value.includes("STRING"));
       } else { box.value = ""; warning.classList.remove("show"); }
     }
@@ -1172,9 +895,10 @@
     function copyYAML(btn) { const box = document.getElementById("yamlOutput"); if (!box.value) { showToast("Nothing to copy yet"); return; } box.select(); document.execCommand("copy"); flashBtn(btn, "Copied!"); }
     function resetYAML() { document.getElementById("yamlInput").value = ""; document.getElementById("yamlOutput").value = ""; const s = document.getElementById("yamlStatus"); s.className = "status-bar"; s.textContent = ""; }
 
+    function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function extractClient(text) {
       const textLower = text.toLowerCase();
-      const clientRaw = text.match(/Customer(?:\s+Name)?:\s*`?([^`\n]+)`?/i)?.[1]?.trim().toLowerCase() || text.match(/Email Label:\s*`?label:([^`\s]+)`?/i)?.[1]?.trim().toLowerCase();
+      const clientRaw = (text.match(/(?:^|\n)\s*Email Label:\s*`?(?:label:)?([^`\r\n]+)`?/i)?.[1] || text.match(/(?:^|\n)\s*Customer(?:\s+Name)?:\s*`?([^`\r\n]+)`?/i)?.[1])?.trim().toLowerCase();
       const sortedEntries = Object.entries(clientAliases).sort((a,b) => Math.max(...b[1].map(x=>x.length)) - Math.max(...a[1].map(x=>x.length)));
       const wordBoundaryMatch = (haystack, needle) => {
         const idx = haystack.indexOf(needle);
@@ -1184,9 +908,8 @@
         return !(before && w.test(before)) && !(after && w.test(after));
       };
       if (clientRaw) {
-        for (const [key, aliases] of sortedEntries) {
-          if (aliases.some(a => { const al = a.toLowerCase(); return clientRaw === al || wordBoundaryMatch(clientRaw, al); })) return { matchedKey: key, clientRaw };
-        }
+        for (const [key, aliases] of sortedEntries) { if (aliases.some(a=>a.toLowerCase()===clientRaw)) return {matchedKey:key,clientRaw}; }
+        return {matchedKey:null,clientRaw};
       }
       for (const [key, aliases] of sortedEntries) {
         if (aliases.some(a => wordBoundaryMatch(textLower, a.toLowerCase()))) return { matchedKey: key, clientRaw };
@@ -1195,7 +918,7 @@
     }
 
     // ── CARD 4 HISTORY ──
-    const C4_HISTORY_KEY = "devease_c4_history";
+    const C4_HISTORY_KEY = "devease_obsidian_c4_history";
     const C4_HISTORY_MAX = 5;
     function getC4History() { try { return JSON.parse(localStorage.getItem(C4_HISTORY_KEY) || "[]"); } catch(e) { return []; } }
     function saveToC4History(shipmentId, client, jsonStr) {
@@ -1238,7 +961,7 @@
     }
 
     // ── CARD 5 HISTORY ──
-    const C5_HISTORY_KEY = "devease_c5_history";
+    const C5_HISTORY_KEY = "devease_obsidian_c5_history";
     const C5_HISTORY_MAX = 5;
     function getC5History() { try { return JSON.parse(localStorage.getItem(C5_HISTORY_KEY) || "[]"); } catch(e) { return []; } }
     function saveToC5History(displayId, idType, client, jsonStr) {
@@ -1335,25 +1058,26 @@
       updateActionButton(1);
       const text=document.getElementById("smartPaste").value, pills=document.getElementById("smartPills"),
             status=document.getElementById("smartStatus"), box=document.getElementById("smartJsonBox");
-      if (!text.trim()) { pills.innerHTML=""; box.value=""; status.className="status-bar"; return; }
-      const shipmentId = text.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0];
+      if (!text.trim()) { pills.innerHTML=""; box.value=""; status.className="status-bar"; _lastCard4State=null; document.getElementById("logsBtn1").style.display="none"; return; }
+      const shipmentId = text.match(/Shipment ID:\s*`?([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})/i)?.[1] || extractReviewUrl(text)?.split("/").pop();
       const { matchedKey, clientRaw } = extractClient(text);
       const pillsHTML = [];
       if (matchedKey)     pillsHTML.push(`<span class="pill">🏢 ${matchedKey}</span>`);
-      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${clientRaw}" not in config</span>`);
+      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${escapeHTML(clientRaw)}" not in config</span>`);
       if (shipmentId)     pillsHTML.push(`<span class="pill" style="cursor:pointer" onclick="copyPill('${shipmentId}',this)">🆔 ${shipmentId.slice(0,8)}…</span>`);
       pills.innerHTML = pillsHTML.join("");
       if (matchedKey && shipmentId) {
-        const cfg = configMap[matchedKey], isGHY = matchedKey === "GHY";
-        const jsonStr = JSON.stringify({ shipment_id: shipmentId, root_path: cfg.root, config_path: cfg.config, entry_number: "", display: ":2433.0" }, null, 2);
+        const isGHY = matchedKey === "GHY";
+        const jsonStr = JSON.stringify({ shipment_id: shipmentId, ...configFields(matchedKey) }, null, 2);
         box.value = jsonStr; status.className="status-bar info show"; status.textContent="✅ Fill Entry ready";
-        document.getElementById("logsBtn1").style.display=""; _lastCard4State = { shipmentId, isGHY, rootPath: cfg.root };
+        document.getElementById("logsBtn1").style.display=""; _lastCard4State = { shipmentId, isGHY, threadId: extractThreadId(text), reviewUrl: extractReviewUrl(text) };
         autoCopyToClipboard(jsonStr); saveToC4History(shipmentId, matchedKey, jsonStr); trackStatId("fill", shipmentId);
       } else {
-        box.value=""; status.className="status-bar warn show"; status.textContent = !matchedKey ? "⚠️ Client not recognised" : "⚠️ No Shipment ID"; _lastCard4State = null;
+        box.value=""; status.className="status-bar warn show"; status.textContent = !matchedKey ? "⚠️ Client not recognised" : "⚠️ No Shipment ID"; _lastCard4State = null; document.getElementById("logsBtn1").style.display="none";
       }
     }
     
+    function extractReviewUrl(text) { return text.match(/https:\/\/app\.(?:amari|useanchor)\.ai\/review\/[a-f0-9-]{36}/i)?.[0] || null; }
     function extractThreadId(text) {
       const standardMatch = text.match(/Thread ID:\s*`?([a-f0-9]{16})`?/i);
       if (standardMatch) return standardMatch[1];
@@ -1374,12 +1098,12 @@
       _lastCard4State = null;
       updateActionButton(1);
     }
-    function openFillEntryLogs() { try { const json=JSON.parse(document.getElementById("smartJsonBox").value); if (!json.shipment_id||json.shipment_id==="string"){showToast("⚠️ No Shipment ID");return;} const w=window.open(`http://ops.amari.ai/commands/logs/shipment/${json.shipment_id}/stream?token=operatorToken543&root_path=${json.root_path}`,"_blank"); if(w){w.blur();window.focus();} } catch(e){showToast("⚠️ Could not read JSON");} }
+    function openFillEntryLogs() { if(_lastCard4State)openLogStream(_lastCard4State.shipmentId,true);else showToast("No shipment detected"); }
 
     // ── CARD 5: Skip Pill System ──
     let forceFalse=false, activePredefinedPills=new Set(), activeCustomPills=new Set(), noneActive=true;
     function toggleForceFalse(el) { forceFalse=!forceFalse; el.classList.toggle("active",forceFalse); handleSmartPaste2(); }
-    function toggleNone(el) { activePredefinedPills.clear(); activeCustomPills.clear(); noneActive=true; document.querySelectorAll(".skip-pill:not(.none-pill)").forEach(p=>p.classList.remove("active")); el.classList.add("active"); document.getElementById("customInputRow").style.display="none"; handleSmartPaste2(); }
+    function toggleNone(el) { activePredefinedPills.clear(); activeCustomPills.clear(); noneActive=true; document.querySelectorAll(".skip-pill:not(.none-pill):not(#forceFalsePill)").forEach(p=>p.classList.remove("active")); document.querySelectorAll(".custom-pill").forEach(p=>p.remove()); el.classList.add("active"); document.getElementById("customInputRow").style.display="none"; handleSmartPaste2(); }
 
     function togglePredefinedPill(el) {
       const regex=el.getAttribute("data-regex");
@@ -1441,7 +1165,7 @@
     function handleSmartPaste2() {
       updateActionButton(2);
       const text=document.getElementById("smartPaste2").value, pills=document.getElementById("smartPills2"), status=document.getElementById("smartStatus2"), box=document.getElementById("smartJsonBox2");
-      if (!text.trim()){ pills.innerHTML="";box.value="";status.className="status-bar";_lastCard5State=null; _lastSmartPasteText = ""; return; }
+      if (!text.trim()){ pills.innerHTML="";box.value="";status.className="status-bar";_lastCard5State=null; _lastSmartPasteText = ""; document.getElementById("logsBtn2").style.display="none"; document.getElementById("skipSheetCheck").disabled=false; document.getElementById("extractEndpoint").textContent="get-email-extraction-platform"; return; }
 
       if (text !== _lastSmartPasteText) {
         _lastSmartPasteText = text; const tLower = text.toLowerCase();
@@ -1449,10 +1173,10 @@
         const hasPdfError = tLower.includes("the pdf specified was not valid");
         let changedPills = false; const imgRegex = ".*\\.(jpg|jpeg|png|gif)$"; const pdfRegex = ".*\\.pdf$";
 
-        if (hasImageError && !activePredefinedPills.has(imgRegex)) { activePredefinedPills.add(imgRegex); const el = document.querySelector(`.predefined-pill[data-regex="${imgRegex}"]`); if (el) el.classList.add("active"); changedPills = true; }
-        else if (!hasImageError && activePredefinedPills.has(imgRegex)) { activePredefinedPills.delete(imgRegex); const el = document.querySelector(`.predefined-pill[data-regex="${imgRegex}"]`); if (el) el.classList.remove("active"); changedPills = true; }
-        if (hasPdfError && !activePredefinedPills.has(pdfRegex)) { activePredefinedPills.add(pdfRegex); const el = document.querySelector(`.predefined-pill[data-regex="${pdfRegex}"]`); if (el) el.classList.add("active"); changedPills = true; }
-        else if (!hasPdfError && activePredefinedPills.has(pdfRegex)) { activePredefinedPills.delete(pdfRegex); const el = document.querySelector(`.predefined-pill[data-regex="${pdfRegex}"]`); if (el) el.classList.remove("active"); changedPills = true; }
+        if (hasImageError && !activePredefinedPills.has(imgRegex)) { activePredefinedPills.add(imgRegex); const el = [...document.querySelectorAll(".predefined-pill")].find(p=>p.dataset.regex===imgRegex); if (el) el.classList.add("active"); changedPills = true; }
+        else if (!hasImageError && activePredefinedPills.has(imgRegex)) { activePredefinedPills.delete(imgRegex); const el = [...document.querySelectorAll(".predefined-pill")].find(p=>p.dataset.regex===imgRegex); if (el) el.classList.remove("active"); changedPills = true; }
+        if (hasPdfError && !activePredefinedPills.has(pdfRegex)) { activePredefinedPills.add(pdfRegex); const el = [...document.querySelectorAll(".predefined-pill")].find(p=>p.dataset.regex===pdfRegex); if (el) el.classList.add("active"); changedPills = true; }
+        else if (!hasPdfError && activePredefinedPills.has(pdfRegex)) { activePredefinedPills.delete(pdfRegex); const el = [...document.querySelectorAll(".predefined-pill")].find(p=>p.dataset.regex===pdfRegex); if (el) el.classList.remove("active"); changedPills = true; }
 
         if (changedPills) {
           noneActive = (activePredefinedPills.size === 0 && activeCustomPills.size === 0);
@@ -1460,9 +1184,9 @@
         }
       }
 
-      const shipmentIdRaw=text.match(/Shipment ID:\s*`([^`]+)`/i)?.[1]?.trim();
-      const shipmentNotCreated = !shipmentIdRaw || /not created|not found|n\/a/i.test(shipmentIdRaw);
-      const shipmentId = (!shipmentNotCreated && shipmentIdRaw && /[0-9a-f]{8}-[0-9a-f]{4}/i.test(shipmentIdRaw)) ? shipmentIdRaw : text.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0] || null;
+      const shipmentIdRaw=text.match(/Shipment ID:\s*`?([^`\r\n]+)/i)?.[1]?.trim();
+      const shipmentId = shipmentIdRaw?.match(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i)?.[0] || extractReviewUrl(text)?.split("/").pop() || null;
+      const shipmentNotCreated = !shipmentId;
 
       const threadId = extractThreadId(text);
       const messageId = text.match(/Message ID:\s*`?([a-f0-9]{16})`?/i)?.[1];
@@ -1473,10 +1197,12 @@
       const isTmpEmail = !!emailIdTmp, tmpUUID = isTmpEmail ? emailIdTmp.replace(/^tmp_/, "") : null;
       const resolvedId = messageId || emailId || threadId || null, resolvedIdType = messageId ? "Message ID" : emailId ? "Email ID" : threadId ? "Thread ID" : null;
       const {matchedKey,clientRaw}=extractClient(text), isGHY = matchedKey === "GHY";
+      document.getElementById("extractEndpoint").textContent=isGHY?"get-email-extraction-ghy":"get-email-extraction-platform";
+      const sheetCheck=document.getElementById("skipSheetCheck"); sheetCheck.disabled=isGHY; if(isGHY){sheetCheck.checked=false;document.getElementById("sheetActiveLabel").style.display="none";}
 
       const pillsHTML=[];
       if (matchedKey)     pillsHTML.push(`<span class="pill">🏢 ${matchedKey}</span>`);
-      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${clientRaw}" not in config</span>`);
+      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${escapeHTML(clientRaw)}" not in config</span>`);
 
       if (isTmpEmail) {
         pillsHTML.push(`<span class="pill" style="cursor:pointer" onclick="copyPill('${emailIdTmp}',this)">📧 ${emailIdTmp.slice(0,16)}…</span>`);
@@ -1490,57 +1216,37 @@
       }
       pills.innerHTML=pillsHTML.join("");
 
-      if (matchedKey && (shipmentId || shipmentNotCreated || isTmpEmail)) {
-        const cfg = configMap[matchedKey]; let jsonStr, displayId, displayIdType;
+      if (matchedKey && ((isGHY && isTmpEmail) || resolvedId)) {
+        let jsonStr, displayId, displayIdType;
 
         if (isGHY && isTmpEmail) {
-          jsonStr = JSON.stringify({ thread_id: "", shipment_id: tmpUUID, root_path: cfg.root, config_path: cfg.config, ignore_files_regex: getFileRegex(), ignore_sheets_regex: getSheetRegex(), file_reference_number: "string", force_process_attachments: false, re_extract_only: false, display: ":2433.0" }, null, 2);
+          jsonStr = JSON.stringify(extractionFields(matchedKey,"",tmpUUID,getFileRegex(),"",false,true), null, 2);
           displayId = tmpUUID; displayIdType = "shipment";
         } else if (isGHY) {
-          jsonStr = JSON.stringify({ thread_id: resolvedId || "string", shipment_id: shipmentId || "", root_path: cfg.root, config_path: cfg.config, ignore_files_regex: getFileRegex(), ignore_sheets_regex: getSheetRegex(), file_reference_number: "", force_process_attachments: false, re_extract_only: false, display: ":2433.0" }, null, 2);
+          jsonStr = JSON.stringify(extractionFields(matchedKey,resolvedId || "string",shipmentId || "",getFileRegex(),getSheetRegex(),!forceFalse), null, 2);
           displayId = shipmentId || resolvedId; displayIdType = shipmentId ? "shipment" : resolvedIdType === "Email ID" ? "email" : resolvedIdType === "Thread ID" ? "thread" : "message";
         } else {
-          jsonStr = JSON.stringify({ thread_id: resolvedId || "string", shipment_id: shipmentId || "", root_path: cfg.root, config_path: cfg.config, ignore_files_regex: getFileRegex(), ignore_sheets_regex: getSheetRegex(), force_process_attachments: !forceFalse, display: ":2433.0" }, null, 2);
+          jsonStr = JSON.stringify(extractionFields(matchedKey,resolvedId || "string",shipmentId || "",getFileRegex(),getSheetRegex(),!forceFalse), null, 2);
           displayId = shipmentId || resolvedId; displayIdType = shipmentId ? "shipment" : resolvedIdType === "Email ID" ? "email" : resolvedIdType === "Thread ID" ? "thread" : "message";
         }
 
         box.value = jsonStr; status.className = "status-bar info show";
         let statusNote = isTmpEmail ? `GHY tmp_ email` : shipmentNotCreated ? "no shipment ID yet" : resolvedIdType ? `using ${resolvedIdType}` : "no ID found";
         status.textContent = `✅ Get Extraction ready — ${statusNote}`;
-        document.getElementById("logsBtn2").style.display = (isTmpEmail || !!threadId || !!emailIdHex) ? "" : "none";
-        _lastCard5State = { shipmentId: shipmentId || tmpUUID || resolvedId, isGHY, rootPath: cfg.root };
+        document.getElementById("logsBtn2").style.display = (isTmpEmail || !!threadId || !!emailIdHex || !!messageId) ? "" : "none";
+        _lastCard5State = { shipmentId: shipmentId || tmpUUID || null, isGHY, threadId: extractThreadId(text), reviewUrl: extractReviewUrl(text) };
         autoCopyToClipboard(jsonStr); if (displayId) { saveToC5History(displayId, displayIdType, matchedKey, jsonStr); trackStatId("extract", displayId); }
-      } else if (!matchedKey) { box.value=""; status.className="status-bar warn show"; status.textContent="⚠️ Client not recognised"; _lastCard5State = null; }
-      else { box.value=""; status.className="status-bar warn show"; status.textContent="⚠️ No Shipment ID found"; _lastCard5State = null; }
+      } else if (!matchedKey) { box.value=""; status.className="status-bar warn show"; status.textContent="⚠️ Client not recognised"; _lastCard5State = null; document.getElementById("logsBtn2").style.display="none"; }
+      else { box.value=""; status.className="status-bar warn show"; status.textContent="⚠️ No Message, Email or Thread ID found"; _lastCard5State = null; document.getElementById("logsBtn2").style.display="none"; }
     }
 
-    function openExtractionLogs() {
-      const text = document.getElementById("smartPaste2").value,
-            threadId = extractThreadId(text),
-            emailIdHex = text.match(/Email ID:\s*`?([a-f0-9]{16})`?/i)?.[1],
-            emailIdTmp = text.match(/Email ID:\s*`?(tmp_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})`?/i)?.[1];
-
-      try {
-        const json = JSON.parse(document.getElementById("smartJsonBox2").value);
-        if (emailIdTmp) {
-          const w = window.open(`http://ops.amari.ai/commands/logs/${emailIdTmp}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
-          if(w){ w.blur(); window.focus(); }
-        }
-        else {
-          const logId = emailIdHex || threadId;
-          if (!logId) { showToast("⚠️ No Thread ID or Email ID found"); return; }
-          const w = window.open(`http://ops.amari.ai/commands/logs/${logId}/stream?token=operatorToken543&root_path=${json.root_path}`, "_blank");
-          if(w){ w.blur(); window.focus(); }
-        }
-      } catch(e) {
-        showToast("⚠️ Could not read root path — copy JSON first");
-      }
-    }
+    function openExtractionLogs() { const text=document.getElementById("smartPaste2").value; const id=extractThreadId(text)||text.match(/Email ID:\s*`?((?:tmp_)?[a-f0-9-]{16,40})/i)?.[1]||text.match(/Message ID:\s*`?([a-f0-9]{16})/i)?.[1]; openLogStream(id); }
     function copySmartJSON2(btn) { const box=document.getElementById("smartJsonBox2"); if(!box.value){showToast("Nothing to copy yet");return;} box.select();document.execCommand("copy");flashBtn(btn,"Copied!"); if (_lastCard5State) trackStatCopy("extract"); }
     function resetSmartPaste2(){
       document.getElementById("smartPaste2").value="";document.getElementById("smartJsonBox2").value=""; document.getElementById("smartPills2").innerHTML="";const s=document.getElementById("smartStatus2");s.className="status-bar";s.textContent=""; document.getElementById("logsBtn2").style.display="none";
       activePredefinedPills.clear();activeCustomPills.clear();noneActive=true;forceFalse=false; document.getElementById("forceFalsePill").classList.remove("active"); document.querySelectorAll(".skip-pill.custom-pill").forEach(p=>p.remove()); document.querySelectorAll(".skip-pill:not(.none-pill):not([data-add-custom])").forEach(p=>p.classList.remove("active")); document.querySelector(".none-pill").classList.add("active");
       document.getElementById("customInputRow").style.display="none"; document.getElementById("skipSheetCheck").checked=false; document.getElementById("sheetActiveLabel").style.display="none"; _lastCard5State = null;
+      document.getElementById("skipSheetCheck").disabled=false; document.getElementById("extractEndpoint").textContent="get-email-extraction-platform"; _lastSmartPasteText="";
       updateActionButton(2);
     }
 
@@ -1614,31 +1320,31 @@
 
       const pillsHTML=[];
       if (matchedKey)     pillsHTML.push(`<span class="pill">🏢 ${matchedKey}</span>`);
-      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${clientRaw}" not recognised</span>`);
+      else if (clientRaw) pillsHTML.push(`<span class="pill warn">⚠️ "${escapeHTML(clientRaw)}" not recognised</span>`);
       if (threadId)       pillsHTML.push(`<span class="pill">🧵 ${threadId.slice(0,8)}…</span>`);
-      if (finalLabel)     pillsHTML.push(`<span class="pill">⚠️ ${finalLabel}</span>`);
-      if (finalType === "midior" || finalType === "mid") { if (midName) pillsHTML.push(`<span class="pill">🏭 ${midName}</span>`); }
-      if (finalType === "midior" || finalType === "importer") { if (iorName) pillsHTML.push(`<span class="pill">📝 ${iorName}</span>`); }
-      if (finalType === "mid" && !midName && extractedName) { pillsHTML.push(`<span class="pill">📝 ${extractedName}</span>`); }
-      if (finalType === "importer" && !iorName && extractedName) { pillsHTML.push(`<span class="pill">📝 ${extractedName}</span>`); }
+      if (finalLabel)     pillsHTML.push(`<span class="pill">⚠️ ${escapeHTML(finalLabel)}</span>`);
+      if (finalType === "midior" || finalType === "mid") { if (midName) pillsHTML.push(`<span class="pill">🏭 ${escapeHTML(midName)}</span>`); }
+      if (finalType === "midior" || finalType === "importer") { if (iorName) pillsHTML.push(`<span class="pill">📝 ${escapeHTML(iorName)}</span>`); }
+      if (finalType === "mid" && !midName && extractedName) { pillsHTML.push(`<span class="pill">📝 ${escapeHTML(extractedName)}</span>`); }
+      if (finalType === "importer" && !iorName && extractedName) { pillsHTML.push(`<span class="pill">📝 ${escapeHTML(extractedName)}</span>`); }
       pills.innerHTML=pillsHTML.join("");
 
       if (!matchedKey){status.className="status-bar warn show";status.textContent="⚠️ Client not recognised";box.value="";warning.classList.remove("show");return;}
       if (!threadId)  {status.className="status-bar warn show";status.textContent="⚠️ Thread ID not found";box.value="";warning.classList.remove("show");return;}
       if (!finalType) {status.className="status-bar warn show";status.textContent="⚠️ Could not detect error type — check paste";box.value="";warning.classList.remove("show");return;}
 
-      const cfg=configMap[matchedKey]; let msg;
-      if (finalType === "midior") { msg = messageTemplates.midior; if (midName) msg = msg.replace("STRING_MID", midName); if (iorName) msg = msg.replace("STRING_IOR", iorName); }
-      else if (finalType === "mid") { msg = messageTemplates.mid; if (midName) msg = msg.replace("STRING", midName); else if (extractedName) msg = msg.replace("STRING", extractedName); }
-      else if (finalType === "importer") { msg = messageTemplates.importer; if (iorName) msg = msg.replace("STRING", iorName); else if (extractedName) msg = msg.replace("STRING", extractedName); }
-      else if (finalType === "fileref") { msg = messageTemplates.fileref; if (extractedName) msg = msg.replace("STRING", extractedName); }
+      let msg;
+      if (finalType === "midior") { msg = messageTemplates.midior; if (midName) msg = msg.replace("STRING_MID", () => midName); if (iorName) msg = msg.replace("STRING_IOR", () => iorName); }
+      else if (finalType === "mid") { msg = messageTemplates.mid; if (midName) msg = msg.replace("STRING", () => midName); else if (extractedName) msg = msg.replace("STRING", () => extractedName); }
+      else if (finalType === "importer") { msg = messageTemplates.importer; if (iorName) msg = msg.replace("STRING", () => iorName); else if (extractedName) msg = msg.replace("STRING", () => extractedName); }
+      else if (finalType === "fileref") { msg = messageTemplates.fileref; if (extractedName) msg = msg.replace("STRING", () => extractedName); }
       else if (finalType === "yaml") { msg = document.getElementById("yamlInput").value.trim(); }
       else { msg = messageTemplates[finalType]; }
 
-      const jsonStr=JSON.stringify({thread_id:threadId,root_path:cfg.root,config_path:cfg.config,message:msg},null,2);
+      const jsonStr=JSON.stringify({thread_id:threadId,...configFields(matchedKey),message:msg},null,2);
       box.value=jsonStr;
       
-      const hasUnfilled=jsonStr.includes("STRING_MID")||jsonStr.includes("STRING_IOR")||(jsonStr.includes('"STRING"'));
+      const hasUnfilled=/\bSTRING(?:_MID|_IOR)?\b/.test(msg || "");
       warning.classList.toggle("show",hasUnfilled); status.className="status-bar info show"; status.textContent=`✅ ${finalLabel} — message ready`; trackStatId("msg", threadId); autoCopyToClipboard(jsonStr);
     }
 
@@ -1670,9 +1376,11 @@
     // ── DOM READY ──
     document.addEventListener("DOMContentLoaded",()=>{
       buildClientDropdowns();
+      let taps=0,lastTap=0;
+      document.getElementById("brandMark").addEventListener("click",()=>{const now=Date.now();taps=now-lastTap<1200?taps+1:1;lastTap=now;if(taps===5){taps=0;document.body.classList.toggle("midnight-mode");showToast(document.body.classList.contains("midnight-mode")?"MIDNIGHT PROTOCOL // ALL SYSTEMS IMAGINARY":"Obsidian restored");}});
       document.getElementById("customFileInput").addEventListener("keydown",e=>{ if(e.key==="Enter")addCustomFile(); if(e.key==="Escape")document.getElementById("customInputRow").style.display="none"; });
       document.addEventListener("click",e=>{ if(!e.target.closest(".shipment-wrapper"))document.getElementById("historyDropdown").classList.remove("show"); if(!e.target.closest(".custom-dropdown"))document.querySelectorAll(".dropdown-panel").forEach(p=>p.style.display="none"); if(!e.target.closest(".settings-toggle"))document.querySelector(".settings-panel").classList.remove("active"); });
-      document.getElementById("shipmentInput").addEventListener("click",function(e){ if(e.ctrlKey||e.metaKey){const id=getShipmentId();if(!id)return;window.open(`http://ops.amari.ai/commands/logs/shipment/${id}/stream?token=operatorToken543&root_path=/home/dev/parse_api/amari/apps/customs_assistant_main_migration`,"_blank");} });
+      document.getElementById("shipmentInput").addEventListener("click",function(e){ if(e.ctrlKey||e.metaKey){const id=getShipmentId();if(!id)return;openLogStream(id,true);} });
       document.querySelectorAll("[data-template]").forEach(item=>{ item.addEventListener("click",function(){ const el=document.getElementById("templateSelect"); el.value=this.textContent.trim();el.setAttribute("data-value",this.getAttribute("data-template")); document.getElementById("templateDropdown").style.display="none";autofillTemplateJSON(); }); });
 
       renderC4History();
