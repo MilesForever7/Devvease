@@ -549,7 +549,7 @@
       { id: "ldglobal",      name: "Ld-global",       category: "Web Platform Main", customer: "ld-global",                  aliases: ["ld-global", "ldglobal", "ld global"] },
       { id: "jdusa",         name: "JD USA",          category: "Web Platform Main", customer: "jd-usa",                     aliases: ["jdusa", "jd-usa", "jd brush"] },
       { id: "pinnacle",      name: "Pinnacle",        category: "Web Platform Main", customer: "pinnacle-clearing-solution", aliases: ["pinnacle", "pinnacle-clearing-solution", "pinnacle clearing"] },
-      { id: "Jaak",          name: "Jaak",            category: "Web Platform Main", customer: "jti",                         aliases: ["jaak", "jti", "jaak-transport"] },
+      { id: "Jaak",          name: "Jaak",            category: "Web Platform Main", customer: "jti",                         aliases: ["jaak", "jti", "jaak-transport", "jaak-transport-inc"] },
       { id: "Tkk",           name: "Tkk",             category: "Web Platform Main", customer: "tkk",                         aliases: ["tkk"] },
 
       { id: "onpointhub",    name: "On Point Hub",    category: "Web Platform",      customer: "on-point-hub",                aliases: ["on-point-hub", "onpointhub", "on point hub", "label:on-point-hub"] },
@@ -898,7 +898,7 @@
     function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function extractClient(text) {
       const textLower = text.toLowerCase();
-      const clientRaw = (text.match(/(?:^|\n)\s*Email Label:\s*`?(?:label:)?([^`\r\n]+)`?/i)?.[1] || text.match(/(?:^|\n)\s*Customer(?:\s+Name)?:\s*`?([^`\r\n]+)`?/i)?.[1])?.trim().toLowerCase();
+      const clientRaw = (text.match(/(?:^|\n)\s*Customer(?:\s+Name)?:\s*`?([^`\r\n]+)`?/i)?.[1] || text.match(/(?:^|\n)\s*Email Label:\s*`?(?:label:)?([^`\r\n]+)`?/i)?.[1])?.trim().toLowerCase();
       const sortedEntries = Object.entries(clientAliases).sort((a,b) => Math.max(...b[1].map(x=>x.length)) - Math.max(...a[1].map(x=>x.length)));
       const wordBoundaryMatch = (haystack, needle) => {
         const idx = haystack.indexOf(needle);
