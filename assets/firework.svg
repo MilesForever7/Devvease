@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220" fill="#ffe5a1">
+  <defs>
+    <radialGradient id="tail" gradientUnits="userSpaceOnUse" r="104" cx="0" cy="0">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fba140" stop-opacity=".5"/>
+      <stop offset=".75" stop-color="#ffe189"/><stop offset="1" stop-color="#ffffde"/>
+    </radialGradient>
+    <g id="ray">
+      <path d="M0 -4Q-4 -65 9-91Q-2 -58 0 -4M0 -6Q4 -60 23 -78Q7 -58 0 -6M0 -10Q13 -48 26 -52Q10 -42 0 -10" fill="url(#tail)"/>
+      <circle cx="9" cy="-92" r="1.8"/><circle cx="24" cy="-79" r="1.3"/>
+      <circle cx="26" cy="-52" r="1.6"/><circle cx="43" cy="-67" r="1.4"/>
+      <circle cx="-2" cy="-77" r="1.3"/><circle cx="-2" cy="-52" r="1"/>
+      <circle cx="14" cy="-101" r="1"/><circle cx="32" cy="-87" r="1"/>
+      <path d="m14-71 1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/>
+    </g>
+    <g id="fan"><use href="#ray"/><use href="#ray" transform="rotate(30) scale(.9)"/><use href="#ray" transform="rotate(60) scale(.97)"/></g>
+  </defs>
+  <use href="#fan"/><use href="#fan" transform="rotate(90)"/>
+  <use href="#fan" transform="rotate(180)"/><use href="#fan" transform="rotate(270)"/>
+  <circle r="3" fill="#fffac0"/>
+</svg>

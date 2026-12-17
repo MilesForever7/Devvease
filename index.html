@@ -3,340 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevEase — Obsidian</title>
-
-  <style>
-    :root {
-      color-scheme:light; --bg-color:#f5f5f8; --bg-gradient:#f5f5f8; --surface:#ffffff; --surface-alt:#f1f0f6; --surface-hover:#eae7f5; --border:#dcdce5; --border-focus:#6e56cf; --text-main:#24232d; --text-muted:#656373; --btn-primary-bg:#6246cc; --btn-primary-text:#fff; --btn-primary-hover:#5336b7; --btn-secondary-bg:#eeedf4; --btn-secondary-text:#393747; --btn-secondary-hover:#e1deed; --btn-danger-bg:#fbe9ed; --btn-danger-text:#a92d48; --success-bg:#e1f5eb; --success-text:#166e49; --info-bg:#eee9ff; --info-text:#5b43a7; --warn-bg:#fff0d8; --warn-text:#8a510b; --shadow-soft:0 1px 3px #17122608; --shadow-hover:0 8px 26px #17122616; --radius-lg:14px; --radius-md:8px; --radius-sm:6px; --transition:background .16s,border-color .16s,color .16s,box-shadow .16s; }
-    body.dark-mode { color-scheme:dark; --bg-color:#0d0e12; --bg-gradient:#0d0e12; --surface:#15161c; --surface-alt:#1b1c24; --surface-hover:#22232e; --border:#2b2c37; --border-focus:#a18bfa; --text-main:#ececf2; --text-muted:#a0a1b3; --btn-primary-bg:#a28af9; --btn-primary-text:#171122; --btn-primary-hover:#b7a3ff; --btn-secondary-bg:#22232c; --btn-secondary-text:#dddde8; --btn-secondary-hover:#30313e; --btn-danger-bg:#30202a; --btn-danger-text:#f4a7b5; --success-bg:#143328; --success-text:#8ce0b6; --info-bg:#252039; --info-text:#c6b5ff; --warn-bg:#35291a; --warn-text:#f4ca83; --shadow-soft:0 2px 5px #0002; --shadow-hover:0 10px 28px #0005; }
-    /* ── GLOBAL RESETS & BASE ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 3rem 2rem;
-      transition: background 0.5s ease, color 0.5s ease;
-      overflow-x: hidden;
-    }
-
-    /* ── AUTH OVERLAY ── */
-    #authOverlay {
-      position: fixed; inset: 0; z-index: 9999;
-      background: rgba(11, 6, 20, 0.85); backdrop-filter: blur(12px);
-      display: flex; align-items: center; justify-content: center;
-    }
-    #authOverlay.hidden { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-    .auth-card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg); padding: 3.5rem 3rem; width: 400px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.5); text-align: center;
-    }
-    .auth-logo { font-family: inherit; font-size: 2.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -0.5px; }
-    .auth-sub { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2.5rem; }
-    .auth-label { display: block; text-align: left; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.5rem; }
-    .auth-input { width: 100%; padding: 1rem 1.2rem; background: var(--bg-color); border: 2px solid var(--border); border-radius: var(--radius-md); color: var(--text-main); font-size: 1rem; font-family: inherit; outline: none; transition: var(--transition); margin-bottom: 1.5rem; }
-    .auth-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 4px var(--surface-hover); }
-    .auth-btn { width: 100%; padding: 1rem; background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; border-radius: var(--radius-md); font-size: 1rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: var(--transition); }
-    .auth-btn:hover { background: var(--btn-primary-hover); transform: translateY(-2px); }
-    .auth-error { font-size: 0.85rem; color: var(--btn-danger-text); margin-top: 1rem; min-height: 1.2em; font-weight: 500; }
-    .auth-shake { animation: authShake 0.4s ease; }
-    @keyframes authShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
-
-    /* ── TOGGLES (Theme & Settings) ── */
-    .mode-toggle, .settings-toggle { position: fixed; right: 2rem; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .mode-toggle { top: 2rem; }
-    .settings-toggle { top: 6.5rem; }
-
-    .mode-toggle input { display: none; }
-    .mode-toggle label { background-color: var(--surface); border: 2px solid var(--border); width: 4.8rem; height: 2.3rem; border-radius: 2rem; display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.6rem; cursor: pointer; position: relative; transition: var(--transition); box-shadow: var(--shadow-soft); }
-    .mode-toggle label:hover { border-color: var(--border-focus); box-shadow: 0 0 15px rgba(245, 158, 11, 0.35); }
-    .mode-toggle .diya-icon, .mode-toggle .firework-icon { font-size: 1.1rem; transition: transform 0.4s; }
-    .mode-toggle input:checked + label .diya-icon { transform: scale(0.6); opacity: 0.3; }
-    .mode-toggle input:not(:checked) + label .firework-icon { transform: scale(0.6); opacity: 0.3; }
-    .mode-toggle .ball { width: 1.6rem; height: 1.6rem; background: var(--text-main); position: absolute; top: 0.2rem; left: 0.3rem; border-radius: 50%; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 2px 5px rgba(0,0,0,0.25); }
-    .mode-toggle input:checked + label .ball { transform: translateX(2.3rem); background: var(--btn-primary-bg); }
-    .vibe { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
-
-    .settings-toggle button { width: 3rem; height: 3rem; background: var(--surface); border: 2px solid var(--border); border-radius: 50%; font-size: 1.2rem; color: var(--text-main); cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: center; }
-    .settings-toggle button:hover { border-color: var(--border-focus); transform: rotate(45deg); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
-
-    .settings-panel { display: none; position: fixed; top: 10rem; right: 2rem; background: var(--surface); padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-hover); width: 260px; z-index: 1000; border: 1.5px solid var(--border); }
-    .settings-panel.active { display: block; animation: panelFade 0.2s ease; }
-    @keyframes panelFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .settings-panel .section-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
-    .settings-panel .toggle-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
-    .settings-panel .toggle-switch input { display: none; }
-    .settings-panel .toggle-switch label { width: 2.8rem; height: 1.5rem; background: var(--border); border-radius: 1.5rem; display: flex; align-items: center; padding: 0.2rem; cursor: pointer; position: relative; transition: var(--transition); }
-    .settings-panel .toggle-switch .ball { width: 1.1rem; height: 1.1rem; background: var(--surface); border-radius: 50%; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .settings-panel .toggle-switch input:checked + label { background: var(--btn-primary-bg); }
-    .settings-panel .toggle-switch input:checked + label .ball { transform: translateX(1.3rem); }
-    .settings-panel .toggle-label { font-size: 0.9rem; color: var(--text-main); font-weight: 500; }
-
-    /* ── BENTO GRID LAYOUT ── */
-    .container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      max-width: 1560px;
-      margin: 0 auto;
-      position: relative; z-index: 2;
-    }
-
-    .autofill-box {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      padding: 2rem;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      transition: var(--transition);
-      position: relative;
-      display: flex; flex-direction: column;
-    }
-    .autofill-box:hover { box-shadow: var(--shadow-hover); border-color: var(--border-focus); transform: translateY(-4px); }
-
-    .card-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.4rem; padding-bottom: 1rem; border-bottom: 2px dashed var(--border); }
-    .card-icon { width: 42px; height: 42px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--text-main); flex-shrink: 0; }
-    .card-title { font-family: inherit; font-weight: 600; font-size: 1.3rem; color: var(--text-main); letter-spacing: -0.01em; }
-
-    .field-group { margin-bottom: 1.25rem; }
-    .field-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
-
-    /* Inputs */
-    .autofill-box select, .autofill-box textarea, .autofill-box input[type="text"] {
-      width: 100%; border-radius: var(--radius-md); font-family: inherit; background: var(--bg-color); color: var(--text-main);
-      border: 2px solid var(--border); transition: var(--transition); outline: none; font-size: 0.95rem;
-    }
-    .autofill-box select { padding: 0.75rem 1rem; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%239798a9' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
-    .autofill-box input[type="text"] { padding: 0.75rem 1rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
-    .autofill-box textarea { padding: 1rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; resize: none; line-height: 1.6; }
-    .autofill-box select:focus, .autofill-box input[type="text"]:focus, .autofill-box textarea:focus { border-color: var(--border-focus); background: var(--surface); box-shadow: 0 0 0 4px var(--surface-hover); }
-    .textarea-sm { height: 90px; } .textarea-md { height: 140px; } .textarea-lg { height: 180px; }
-
-    /* Buttons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.2rem; border: none; border-radius: var(--radius-md); font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: var(--transition); white-space: nowrap; }
-    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
-    .btn-primary:hover { background: var(--btn-primary-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
-    .btn-secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
-    .btn-secondary:hover { background: var(--btn-secondary-hover); }
-    .btn-danger { background: var(--btn-danger-bg); color: var(--btn-danger-text); }
-    .btn-danger:hover { filter: brightness(0.95); }
-    .btn-success { background: var(--success-bg) !important; color: var(--success-text) !important; }
-    .btn-full { width: 100%; }
-    .btn-row { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
-    .btn-row .btn { flex: 1; min-width: 120px; }
-
-    /* Dropdowns */
-    .custom-dropdown { position: relative; width: 100%; z-index: 100; }
-    .dropdown-trigger { position: relative; width: 100%; }
-    .dropdown-trigger input { width: 100%; cursor: pointer; padding-right: 2.5rem !important; }
-    .dropdown-trigger::after { content: ''; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%239798a9' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: contain; pointer-events: none; }
-    .dropdown-panel { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 460px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem; box-shadow: var(--shadow-hover); grid-template-columns: 1fr 1fr; gap: 1.5rem; max-height: 320px; overflow-y: auto; z-index: 9999; }
-    .dropdown-panel.single-col { grid-template-columns: 1fr; width: 100%; }
-    .dropdown-panel.show { display: grid; animation: dropFade 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes dropFade { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
-
-    .dropdown-column div { padding: 0.6rem 0.8rem; cursor: pointer; border-radius: var(--radius-sm); font-size: 0.9rem; transition: var(--transition); color: var(--text-main); font-weight: 400; }
-    .dropdown-column div:hover { background: var(--surface-hover); color: var(--border-focus); font-weight: 600; padding-left: 1rem; }
-    .dropdown-title { font-family: inherit; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; padding: 0.2rem 0.8rem; border-bottom: 1px dashed var(--border); }
-    .dropdown-row { display: flex; gap: 0.75rem; }
-    .dropdown-row .custom-dropdown { flex: 1; min-width: 0; }
-
-    /* Status & Smart Areas */
-    .status-bar { 
-      display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; 
-      border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; 
-      margin-top: 0.75rem; opacity: 0; transition: var(--transition); 
-      border: 1px solid transparent; 
-      min-height: 44px;
-    }
-    .status-bar.show { opacity: 1; }
-    .status-bar.info { background: var(--info-bg); color: var(--info-text); border-color: currentColor; }
-    .status-bar.warn { background: var(--warn-bg); color: var(--warn-text); border-color: currentColor; }
-
-    .smart-paste-area { width: 100%; min-height: 80px; padding: 1rem; border: 2px dashed var(--border); border-radius: var(--radius-md); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; background: var(--bg-color); color: var(--text-muted); resize: none; line-height: 1.6; transition: var(--transition); }
-    .smart-paste-area:focus { border-color: var(--border-focus); border-style: solid; outline: none; background: var(--surface); color: var(--text-main); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-
-    .detected-pills { 
-      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem; 
-      min-height: 26px;
-    }
-    .pill { font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--info-bg); color: var(--info-text); border: 1px solid currentColor; }
-    .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
-
-    .smart-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-
-    /* Skips & Overrides */
-    .skip-section, .error-override-section { background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 0.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    .skip-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .skip-row .field-label { margin-bottom: 0; flex-shrink: 0; margin-right: 0.5rem; }
-
-    .skip-pill { padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted); transition: var(--transition); user-select: none; white-space: nowrap; }
-    .skip-pill:hover { border-color: var(--border-focus); color: var(--text-main); }
-    .skip-pill.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
-    .skip-pill.none-pill.active { background: var(--text-muted); border-color: var(--text-muted); color: var(--surface); }
-
-    .sheet-check-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
-    .sheet-check-row input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--btn-primary-bg); }
-    .sheet-check-row .field-label { margin-bottom: 0; cursor: pointer; text-transform: none; font-size: 0.85rem; letter-spacing: normal; font-weight: 600; }
-
-    .custom-input-row { display: flex; gap: 0.5rem; }
-    .custom-input-row input { flex: 1; padding: 0.5rem 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; outline: none; background: var(--surface); color: var(--text-main); min-width: 0; }
-    .custom-input-row input:focus { border-color: var(--border-focus); }
-    .custom-input-row button { padding: 0.5rem 1rem; background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .custom-input-row button:hover { background: var(--btn-primary-hover); }
-
-    /* Shipment Histories */
-    .shipment-wrapper { position: relative; }
-    .history-dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-hover); z-index: 500; overflow: hidden; }
-    .history-dropdown.show { display: block; animation: dropFade 0.15s ease; }
-    .history-item { padding: 0.75rem 1rem; font-size: 0.85rem; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; cursor: pointer; color: var(--text-main); display: flex; align-items: center; gap: 0.75rem; transition: var(--transition); border-bottom: 1px solid var(--bg-color); }
-    .history-item:last-child { border-bottom: none; }
-    .history-item:hover { background: var(--surface-hover); padding-left: 1.25rem; }
-    .history-item .hist-id { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .history-item .hist-remove { font-size: 0.75rem; color: var(--text-muted); padding: 0.2rem 0.5rem; border-radius: 4px; flex-shrink: 0; transition: var(--transition); }
-    .history-item .hist-remove:hover { color: var(--btn-danger-text); background: var(--btn-danger-bg); }
-    .history-empty { padding: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; text-align: center; }
-
-    /* Shared History Panel (Cards 4 & 5) */
-    .c4-history { margin-top: 1.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-alt); }
-    .c4-history-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-bottom: 1px dashed var(--border); }
-    .c4-history-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
-    .c4-history-empty { padding: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; text-align: center; }
-    .c4-hist-item { border-bottom: 1px dashed var(--border); }
-    .c4-hist-item:last-child { border-bottom: none; }
-    .c4-hist-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; cursor: pointer; transition: var(--transition); }
-    .c4-hist-row:hover { background: var(--surface-hover); }
-    .c4-hist-id { flex: 1; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85rem; color: var(--text-main); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .c4-hist-client { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 999px; flex-shrink: 0; }
-    .c4-hist-arrow { font-size: 0.7rem; color: var(--text-muted); flex-shrink: 0; transition: transform 0.3s; }
-    .c4-hist-item.open .c4-hist-arrow { transform: rotate(90deg); }
-    .c4-hist-remove { font-size: 0.75rem; color: var(--text-muted); padding: 0.2rem 0.5rem; border-radius: 4px; flex-shrink: 0; }
-    .c4-hist-remove:hover { color: var(--btn-danger-text); background: var(--btn-danger-bg); }
-    .c4-hist-preview { display: none; padding: 1rem; background: var(--surface); border-top: 1px dashed var(--border); }
-    .c4-hist-item.open .c4-hist-preview { display: block; animation: dropFade 0.2s ease; }
-    .c4-hist-json { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.8rem; color: var(--text-muted); white-space: pre; overflow-x: auto; margin-bottom: 0.75rem; line-height: 1.6; }
-    .c4-hist-copy { padding: 0.4rem 0.8rem; background: var(--btn-secondary-bg); color: var(--btn-secondary-text); border: none; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .c4-hist-copy:hover { background: var(--btn-secondary-hover); }
-
-    /* Toast */
-    #toast { display: none; position: fixed; bottom: 2.5rem; left: 50%; transform: translateX(-50%); background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 0.85rem 1.5rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600; z-index: 2000; box-shadow: var(--shadow-hover); animation: fadeInOut 2.5s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes fadeInOut { 0%,100% { opacity: 0; transform: translate(-50%,20px) scale(0.9); } 10%,90% { opacity: 1; transform: translate(-50%,0) scale(1); } }
-
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .container { grid-template-columns: repeat(2, 1fr); }
-      .smart-row { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      body { padding: 1.5rem 1rem; }
-      .mode-toggle, .settings-toggle { top: 1.5rem; right: 1.5rem; transform: scale(0.85); transform-origin: top right; }
-      .settings-toggle { top: 5rem; }
-      .container, .smart-row { grid-template-columns: 1fr; margin-top: 4rem; gap: 1rem; }
-      .dropdown-panel, .dropdown-panel.single-col { width: 100%; grid-template-columns: 1fr; }
-      .btn-row { flex-direction: column; }
-      .firework-wrapper { width: 320px; height: 320px; top: -110px; }
-      .diwali-greeting { font-size: 1.5rem; }
-    }
-
-    /* OBSIDIAN / visual system */
-    body{padding:0 32px 24px; font-size:14px; background:var(--bg-color)}
-    .header{max-width:1560px;margin:0 auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:16px;padding-right:52px;position:relative;z-index:300}
-    .brand-container{display:flex;align-items:center;gap:12px}.brand-mark{border:1px solid var(--border);background:var(--surface);color:var(--border-focus);border-radius:10px;padding:6px;display:grid;place-items:center;cursor:pointer}.brand-mark:hover{border-color:var(--border-focus)}
-    .brand-text{font-size:23px;font-weight:730;letter-spacing:-1px;line-height:1.15}.brand-text span{color:var(--text-muted);font-weight:400}.brand-sub{font:9px "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;color:var(--text-muted);margin-top:5px}
-    .header-tools{display:flex;gap:20px;align-items:center}.env-control{display:flex;align-items:center;gap:9px}.env-control label{font-size:10px;color:var(--text-muted);letter-spacing:.09em;font-weight:700}.env-control select{background:var(--surface-alt);color:var(--border-focus);border:1px solid var(--border);padding:8px 10px;border-radius:7px;font:600 12px monospace}.prod-mode .env-control select{color:var(--warn-text);border-color:var(--warn-text)}
-    .mode-toggle{position:static;flex-direction:row;gap:8px;transform:none}.mode-toggle label{width:53px;height:28px;border-width:1px;padding:4px 6px}.mode-toggle .ball{width:18px;height:18px;left:4px;top:4px}.mode-toggle input:checked+label .ball{transform:translateX(25px)}.mode-toggle .diya-icon,.mode-toggle .firework-icon{font-size:14px}.vibe{font-size:10px;letter-spacing:.05em}.settings-toggle{top:22px;right:32px}.settings-toggle button{width:36px;height:36px;border-radius:8px;border-width:1px}.settings-panel{top:65px;right:0}.settings-toggle button:hover,.mode-toggle label:hover{box-shadow:none;transform:none}
-    .workspace-intro{max-width:1560px;margin:26px auto 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.workspace-intro h1{font-size:25px;font-weight:650;letter-spacing:-.7px}.workspace-intro p{color:var(--text-muted);font-size:13px;margin-top:5px}.release-tag{font:10px monospace;color:var(--text-muted);letter-spacing:.07em;white-space:nowrap}
-    .container,.smart-row{gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.autofill-box{padding:18px;min-width:0;border-width:1px;box-shadow:none;gap:0}.autofill-box:hover{transform:none;box-shadow:none;border-color:var(--border)}.autofill-box:focus-within{border-color:var(--border-focus)}
-    .card-header{gap:10px;border-bottom:1px solid var(--border);padding-bottom:13px;margin-bottom:17px}.card-icon{width:34px;height:34px;border-radius:8px;color:var(--border-focus);background:var(--surface-alt)}.card-icon svg{width:19px;height:19px}.card-heading{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.card-title{font-size:15px;font-weight:650;letter-spacing:-.25px}.endpoint{font:10px "SFMono-Regular",Consolas,monospace;color:var(--text-muted);overflow-wrap:anywhere}.card-number{color:var(--text-muted);font:11px monospace;align-self:flex-start}
-    .field-group{margin-bottom:13px}.field-label{font-size:10px;letter-spacing:.075em;margin-bottom:6px}.autofill-box select,.autofill-box input[type=text],.autofill-box textarea{border-width:1px;font-size:13px}.autofill-box select,.autofill-box input[type=text]{padding:10px 11px}.autofill-box textarea{font-size:12px;padding:12px;line-height:1.6;resize:vertical;min-height:90px}.autofill-box textarea[readonly]{background:var(--bg-color);color:var(--text-main);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;tab-size:2}.textarea-md{height:152px}.textarea-lg{height:180px}.smart-paste-area{border-style:solid!important;min-height:110px}.btn{padding:10px 12px;font-size:12px;border:1px solid transparent}.btn-secondary{border-color:var(--border)}.btn-primary:hover{transform:none;box-shadow:none}.btn-row{gap:7px;margin-top:8px}.btn-row .btn{min-width:0}.status-bar{margin-top:6px;min-height:0;padding:8px 10px;font-size:11px;display:none}.status-bar.show{display:flex}.detected-pills{min-height:0}.pill{font-size:11px;border:none;padding:5px 8px}.skip-section{padding:10px;gap:8px;margin-bottom:12px;border-width:1px}.skip-pill{font-size:11px;padding:4px 8px;border-width:1px}.skip-row{gap:5px}.sheet-check-row .field-label{font-size:11px}.c4-history{margin-top:15px;border-width:1px}.c4-history-header{border-bottom:1px solid var(--border);padding:10px}.c4-history-title{font-size:10px}.c4-hist-row{padding:9px;gap:5px}.c4-hist-id,.c4-hist-json{font-size:11px}.c4-hist-client{font-size:10px}.c4-history-empty{font-size:11px}.dropdown-panel{max-width:min(460px,85vw);border-width:1px;gap:8px}.dropdown-column div{font-size:12px}.dropdown-title{font-size:11px}.auth-card{max-width:calc(100% - 32px);border-width:1px;padding:32px}.auth-logo{font-size:29px;font-weight:700}.auth-sub{font-size:10px}.auth-input{border-width:1px}.auth-btn:hover{transform:none}#authOverlay{background:#0d0e12d9}#authOverlay.hidden{visibility:hidden}.footer{max-width:1560px;margin:20px auto 0;display:flex;justify-content:space-between;gap:12px;color:var(--text-muted);font-size:11px;border-top:1px solid var(--border);padding-top:14px}
-    .midnight-mode{--border-focus:#62e4d6!important;--btn-primary-bg:#62e4d6!important;--btn-primary-text:#072a27!important;--info-text:#a4fff2!important;--info-bg:#163632!important}.midnight-mode .brand-mark{box-shadow:0 0 22px #62e4d640}.midnight-mode .brand-sub::after{content:' / MIDNIGHT'}
-    @media(min-width:1101px){.smart-row>.autofill-box{min-height:510px}}
-    @media(max-width:1100px){.container,.smart-row{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-toggle{right:32px}}
-    @media(max-width:768px){body{padding:0 14px 20px}.header{flex-wrap:wrap;padding:14px 42px 14px 0;gap:12px}.header-tools{gap:12px}.settings-toggle{top:18px;right:14px;transform:none}.settings-panel{right:0}.mode-toggle{transform:none}.container,.smart-row{grid-template-columns:minmax(0,1fr);margin-top:0;gap:12px}.workspace-intro{margin:20px 0 16px;align-items:flex-start}.release-tag{display:none}.btn-row{flex-direction:row}.dropdown-panel{width:100%;grid-template-columns:1fr}.footer{flex-wrap:wrap}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+  <title>DevEase — Obsidian · Holiday Edition</title>
+  <link rel="icon" href="assets/globe.webp">
+  <link rel="stylesheet" href="holiday.css">
+  <script defer src="holiday.js"></script>
 </head>
 <body class="dark-mode">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="flake" viewBox="0 0 24 24">
+      <path id="branch" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/>
+      <use href="#branch" transform="rotate(60 12 12)"/>
+      <use href="#branch" transform="rotate(120 12 12)"/>
+    </symbol>
+    <symbol id="gleam" viewBox="0 0 20 24">
+      <path fill="currentColor" stroke="none" d="M10 0Q11 11 20 12Q11 13 10 24Q9 13 0 12Q9 11 10 0"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+    </symbol>
+    <symbol id="reset" viewBox="0 0 24 24">
+      <path d="M3 5v6h6M3.4 11a9 9 0 1 1 2 7"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M14 3h7v7m0-7L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path stroke-width="3" d="M8 5v14M16 5v14"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <div id="winterSky" aria-hidden="true"></div>
 
   <div id="authOverlay">
     <div class="auth-card">
-      <div class="auth-logo">DevEase.io</div>
+      <div class="globe-stage">
+        <svg class="glints" viewBox="0 0 132 130" aria-hidden="true">
+          <use href="#gleam" x="0" y="52" width="16" height="19"/>
+          <use href="#gleam" x="22" y="83" width="9" height="11"/>
+          <use href="#gleam" x="30" y="22" width="8" height="10"/>
+          <use href="#gleam" x="115" y="4" width="12" height="14"/>
+          <use href="#gleam" x="122" y="86" width="10" height="12"/>
+          <circle cx="43" cy="67" r="1.5"/><circle cx="10" cy="12" r="1.25"/>
+          <circle cx="110" cy="110" r="1.2"/>
+        </svg>
+        <button class="globe" type="button" aria-label="DevEase snow globe, toggle Midnight Protocol" aria-pressed="false">
+          <img src="assets/globe.webp" alt="" draggable="false" width="136" height="136">
+          <span class="globe-tip" aria-hidden="true">
+            <span class="mouse-hint">Hover me!</span><span class="touch-hint">Tap me!</span>
+            <svg viewBox="0 0 50 30"><path d="M46 2Q44 23 4 20m9-7-10 7 9 7"/></svg>
+          </span>
+        </button>
+      </div>
+      <h1 class="wordmark">DevEase<span>.io</span></h1>
       <div class="auth-sub">Internal Access Only</div>
-      <label class="auth-label" for="authPass">Passphrase</label>
-      <input class="auth-input" type="password" id="authPass" placeholder="Enter firm password" onkeydown="if(event.key==='Enter')checkAuth()">
-      <button class="auth-btn" onclick="checkAuth()">Authenticate →</button>
-      <div class="auth-error" id="authError"></div>
+      <form onsubmit="event.preventDefault(); checkAuth()">
+        <label class="auth-label" for="authPass">Passphrase</label>
+        <div class="password-field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+          <input type="password" id="authPass" placeholder="Enter firm password" autocomplete="current-password" aria-describedby="authError">
+          <button type="button" id="revealPass" aria-label="Show passphrase">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m3 3 18 18"/></svg>
+          </button>
+        </div>
+        <div id="authError" role="alert"></div>
+        <button class="auth-btn" type="submit">Authenticate <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </form>
+      <div class="ornament" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#flake"/></svg></div>
+      <p class="greeting">Merry Christmas &amp; Happy New Year!</p>
     </div>
+    <button type="button" class="effects" aria-label="Pause effects" title="Pause effects">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg>
+    </button>
   </div>
-
   <header class="header">
     <div class="brand-container" id="brandContainer">
-      <button class="brand-mark" id="brandMark" aria-label="DevEase brand" title="DevEase"><svg viewBox="0 0 32 32" width="32" height="32" fill="none"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="currentColor" opacity=".18"/><path d="m16 3 12 7-12 7-12-7 12-7Zm12 7v12l-12 7V17M4 10v12l12 7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10 13 6 3.5 6-3.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <div><div class="brand-text">DevEase<span>.io</span></div><div class="brand-sub">OPERATIONS CONSOLE / OBSIDIAN</div></div>
-    </div>
-    <div class="header-tools">
-      <div class="env-control"><label for="configSet">CONFIG SET</label><select id="configSet" onchange="refreshConfig()"><option value="dev">DEV</option><option value="prod">PROD</option></select></div>
-      <div class="mode-toggle"><input type="checkbox" id="themeSwitch" onchange="toggleTheme()" checked/><label for="themeSwitch" aria-label="Toggle dark mode"><span class="diya-icon">☀</span><span class="firework-icon">☾</span><div class="ball"></div></label><span class="vibe">Dark</span></div>
-    </div>
-  </header>
-  <div class="workspace-intro"><div><h1>Workspace</h1><p>Generate operator requests. Review, copy, execute in your API console.</p></div><span class="release-tag">API CONTRACT · V2</span></div>
-  <div class="settings-toggle">
-    <button onclick="toggleSettings()" title="Preferences" aria-label="Preferences">⚙</button>
-    <div class="settings-panel">
-      <div class="section-title">Preferences</div>
-      <div class="section-title" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top:1rem;">Auto-Copy on Detection</div>
-      <div class="toggle-row">
-        <div class="toggle-switch">
-          <input type="checkbox" id="autoCopySwitch" />
-          <label for="autoCopySwitch"><div class="ball"></div></label>
-        </div>
-        <span class="toggle-label" id="autoCopyLabel">Disabled</span>
+      <button class="globe" id="brandMark" aria-label="DevEase snow globe, toggle Midnight Protocol" aria-pressed="false">
+        <img src="assets/globe.webp" alt="" width="54" height="54" draggable="false">
+        <span class="globe-tip" aria-hidden="true"><span class="mouse-hint">Hover me!</span><span class="touch-hint">Tap me!</span></span>
+      </button>
+      <div>
+        <div class="wordmark">DevEase<span>.io</span></div>
+        <div class="brand-sub">Operations Console / Obsidian</div>
       </div>
     </div>
+    <div class="header-tools">
+      <div class="env-control">
+        <label for="configSet">Config set</label>
+        <select id="configSet" onchange="refreshConfig()"><option value="dev">DEV</option><option value="prod">PROD</option></select>
+      </div>
+      <div class="mode-toggle">
+        <input type="checkbox" id="themeSwitch" onchange="toggleTheme()" aria-label="Dark mode" checked>
+        <label for="themeSwitch">
+          <svg class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg class="icon moon" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+          <span class="vibe">Dark</span>
+        </label>
+      </div>
+      <button class="effects" aria-label="Pause effects" title="Pause effects">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg>
+      </button>
+      <div class="settings-toggle">
+        <button onclick="toggleSettings()" title="Preferences" aria-label="Preferences" aria-expanded="false" aria-controls="preferences">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9.5 4 .6-2h3.8l.6 2 2.2 1.2 2.1-.4 1.9 3.4-1.4 1.6v3.8l1.4 1.7-1.9 3.4-2.1-.4-2.2 1.2-.6 2.3h-3.8l-.6-2.3-2.2-1.2-2.1.4-1.9-3.4 1.4-1.7V9.8L3.3 8.2l1.9-3.4 2.1.4Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <div class="settings-panel" id="preferences">
+          <h2>Preferences</h2>
+          <label for="autoCopySwitch">Auto-Copy on Detection</label>
+          <div class="toggle-row">
+            <input type="checkbox" id="autoCopySwitch">
+            <label for="autoCopySwitch" id="autoCopyLabel">Disabled</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="workspace-intro">
+    <div class="release-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#flake"/></svg> API Contract · V2</div>
+    <h1>Workspace</h1>
+    <p>Generate operator requests. Review, copy, execute in your API console.</p>
   </div>
 
-  <div class="container">
+  <main class="container">
 
     <div class="autofill-box">
       <div class="card-header">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></div><div class="card-heading"><span class="card-title">Run Entry</span><span class="endpoint" id="runEndpoint">fill-entry-platform</span></div><span class="card-number">01</span>
       </div>
       <div class="field-group">
-        <label class="field-label">Mode</label>
+        <label class="field-label" for="modeSelect">Mode</label>
         <select id="modeSelect" onchange="autofillJSON()">
           <option value="fill">Fill Entry</option>
           <option value="extract">Get Extraction</option>
         </select>
       </div>
       <div class="field-group">
-        <label class="field-label">Client</label>
+        <label class="field-label" for="clientSelect">Client</label>
         <div class="custom-dropdown">
           <div class="dropdown-trigger">
-            <input type="text" id="clientSelect" placeholder="— Choose Client —" readonly onclick="toggleDropdown('clientDropdown')">
+            <input type="text" id="clientSelect" placeholder="Choose client" readonly onclick="toggleDropdown('clientDropdown')">
           </div>
           <div id="clientDropdown" class="dropdown-panel"></div>
         </div>
       </div>
       <div class="field-group">
-        <label class="field-label">Shipment ID</label>
+        <label class="field-label" for="shipmentInput">Shipment ID</label>
         <div class="shipment-wrapper">
-          <input type="text" id="shipmentInput" placeholder="Enter ID — Ctrl/Cmd+Click for logs" oninput="autofillJSON()" onfocus="showHistory()" autocomplete="off">
+          <input type="text" id="shipmentInput" placeholder="Enter ID · Ctrl/Cmd+click for logs" oninput="autofillJSON()" onfocus="showHistory()" autocomplete="off">
           <div class="history-dropdown" id="historyDropdown"></div>
         </div>
       </div>
       <div class="field-group">
-        <label class="field-label">Output JSON</label>
+        <label class="field-label" for="jsonBox">Output JSON</label>
         <textarea id="jsonBox" class="textarea-md" readonly placeholder="Select a client to generate JSON…"></textarea>
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary btn-full" onclick="copyAutoFilled(this)">Copy JSON</button>
+        <button class="btn btn-primary btn-full" onclick="copyAutoFilled(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="openPlatformLogs()">Shipment Logs</button><button class="btn btn-secondary" onclick="openResponseLog()">Response Log</button>
+        <button class="btn btn-secondary" onclick="openPlatformLogs()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg>Shipment Logs</button><button class="btn btn-secondary" onclick="openResponseLog()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg>Response Log</button>
       </div>
     </div>
 
@@ -345,17 +175,17 @@
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></div><div class="card-heading"><span class="card-title">Message Template</span><span class="endpoint" id="replyEndpoint">send-reply</span></div><span class="card-number">02</span>
       </div>
       <div class="field-group">
-        <label class="field-label">Client & Error Type</label>
+        <label class="field-label" for="clientMsgSelect">Client & Error Type</label>
         <div class="dropdown-row">
           <div class="custom-dropdown">
             <div class="dropdown-trigger">
-              <input type="text" id="clientMsgSelect" placeholder="— Client —" readonly onclick="toggleDropdown('clientMsgDropdown')">
+              <input type="text" id="clientMsgSelect" placeholder="Client" readonly onclick="toggleDropdown('clientMsgDropdown')">
             </div>
             <div id="clientMsgDropdown" class="dropdown-panel"></div>
           </div>
           <div class="custom-dropdown">
             <div class="dropdown-trigger">
-              <input type="text" id="templateSelect" placeholder="— Error Type —" readonly onclick="toggleDropdown('templateDropdown')">
+              <input type="text" id="templateSelect" aria-label="Error type" placeholder="Error type" readonly onclick="toggleDropdown('templateDropdown')">
             </div>
             <div id="templateDropdown" class="dropdown-panel single-col">
               <div class="dropdown-column">
@@ -375,21 +205,21 @@
         </div>
       </div>
       <div class="field-group">
-        <label class="field-label">Thread ID <span style="font-weight:400;text-transform:none">(optional)</span></label>
+        <label class="field-label" for="threadInput">Thread ID <span style="font-weight:400;text-transform:none">(optional)</span></label>
         <input type="text" id="threadInput" placeholder="Enter Thread ID" oninput="autofillTemplateJSON()">
       </div>
       <div class="field-group">
-        <label class="field-label">Replace STRING <span style="font-weight:400;text-transform:none">(optional)</span></label>
+        <label class="field-label" for="stringInput">Replace STRING <span style="font-weight:400;text-transform:none">(optional)</span></label>
         <input type="text" id="stringInput" placeholder="Replacement text" oninput="autofillTemplateJSON()">
       </div>
       <div class="field-group">
-        <label class="field-label">Output JSON</label>
+        <label class="field-label" for="templateBox">Output JSON</label>
         <textarea id="templateBox" class="textarea-lg" readonly placeholder="Select client + error type to generate…"></textarea>
       </div>
       <div id="stringWarning" class="status-bar warn">⚠️ Contains unreplaced STRING</div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyTemplateJSON(this)">Copy JSON</button>
-        <button class="btn btn-danger" onclick="resetTemplateFields()">Reset</button>
+        <button class="btn btn-primary" onclick="copyTemplateJSON(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+        <button class="btn btn-danger" onclick="resetTemplateFields()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
       </div>
     </div>
 
@@ -398,17 +228,17 @@
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg></div><div class="card-heading"><span class="card-title">YAML to JSON</span><span class="endpoint" id="yamlEndpoint">LOCAL CONVERTER</span></div><span class="card-number">03</span>
       </div>
       <div class="field-group">
-        <label class="field-label">YAML Input</label>
+        <label class="field-label" for="yamlInput">YAML Input</label>
         <textarea id="yamlInput" class="textarea-md" placeholder="Paste YAML here…" oninput="convertYAML()"></textarea>
       </div>
       <div id="yamlStatus" class="status-bar"></div>
-      <div class="field-group" style="margin-top:1rem">
-        <label class="field-label">JSON Output</label>
+      <div class="field-group">
+        <label class="field-label" for="yamlOutput">JSON Output</label>
         <textarea id="yamlOutput" class="textarea-md" readonly placeholder="JSON will appear here…"></textarea>
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyYAML(this)">Copy JSON</button>
-        <button class="btn btn-danger" onclick="resetYAML()">Reset</button>
+        <button class="btn btn-primary" onclick="copyYAML(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+        <button class="btn btn-danger" onclick="resetYAML()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>Reset</button>
       </div>
     </div>
 
@@ -419,23 +249,23 @@
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></div><div class="card-heading"><span class="card-title">Smart Paste — Fill Entry</span><span class="endpoint" id="smartFillEndpoint">fill-entry-platform</span></div><span class="card-number">04</span>
         </div>
         <div class="field-group">
-          <label class="field-label">Paste Alert Text</label>
-          <textarea id="smartPaste" class="smart-paste-area" style="min-height: 130px;" placeholder="Paste alert text — client + ID detected automatically…" oninput="handleSmartPaste()"></textarea>
+          <label class="field-label" for="smartPaste">Paste Alert Text</label>
+          <textarea id="smartPaste" class="smart-paste-area" placeholder="Paste alert text — client + ID detected automatically…" oninput="handleSmartPaste()"></textarea>
         </div>
         <div id="smartPills" class="detected-pills"></div>
-        <div id="smartStatus" class="status-bar" style="margin-top:0.75rem"></div>
-        <div class="field-group" style="margin-top:1rem">
-          <label class="field-label">Output JSON</label>
-          <textarea id="smartJsonBox" class="textarea-lg" style="height: 190px;" readonly placeholder="JSON will appear here…"></textarea>
+        <div id="smartStatus" class="status-bar"></div>
+        <div class="field-group">
+          <label class="field-label" for="smartJsonBox">Output JSON</label>
+          <textarea id="smartJsonBox" class="textarea-lg" readonly placeholder="JSON will appear here…"></textarea>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copySmartJSON(this)">Copy JSON</button>
-          <button class="btn btn-secondary" id="logsBtn1" onclick="handleLogsBtn1(event)" style="display:none" title="Click: Logs · Cmd+Shift+Click: Review">Open Logs</button>
+          <button class="btn btn-primary" onclick="copySmartJSON(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+          <button class="btn btn-secondary" id="logsBtn1" onclick="handleLogsBtn1(event)" style="display:none" title="Click: Logs · Cmd+Shift+Click: Review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg>Open Logs</button>
           <button id="btnAction1" class="btn btn-secondary" onclick="toggleSmartAction(1)">Paste</button>
         </div>
         <div class="c4-history" id="c4History">
           <div class="c4-history-header">
-            <span class="c4-history-title">🕓 Recent Fill Entry IDs</span>
+            <span class="c4-history-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg>Recent Fill Entry IDs</span>
           </div>
           <div id="c4HistoryList"></div>
         </div>
@@ -456,7 +286,7 @@
             <span class="skip-pill" data-add-custom onclick="showCustomInput()">+ Custom</span>
           </div>
           <div class="custom-input-row" id="customInputRow" style="display:none">
-            <input type="text" id="customFileInput" placeholder="e.g. invoice.pdf">
+            <input type="text" id="customFileInput" aria-label="Custom file" placeholder="e.g. invoice.pdf">
             <button onclick="addCustomFile()">Add</button>
           </div>
           <div class="sheet-check-row">
@@ -466,23 +296,23 @@
           </div>
         </div>
         <div class="field-group">
-          <label class="field-label">Paste Alert Text</label>
+          <label class="field-label" for="smartPaste2">Paste Alert Text</label>
           <textarea id="smartPaste2" class="smart-paste-area" placeholder="Paste alert text — uses Message ID / Email ID if present…" oninput="handleSmartPaste2()"></textarea>
         </div>
         <div id="smartPills2" class="detected-pills"></div>
-        <div id="smartStatus2" class="status-bar" style="margin-top:0.75rem"></div>
-        <div class="field-group" style="margin-top:1rem">
-          <label class="field-label">Output JSON</label>
-          <textarea id="smartJsonBox2" class="textarea-lg" style="height:210px" readonly placeholder="JSON will appear here…"></textarea>
+        <div id="smartStatus2" class="status-bar"></div>
+        <div class="field-group">
+          <label class="field-label" for="smartJsonBox2">Output JSON</label>
+          <textarea id="smartJsonBox2" class="textarea-lg" readonly placeholder="JSON will appear here…"></textarea>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copySmartJSON2(this)">Copy JSON</button>
-          <button class="btn btn-secondary" id="logsBtn2" onclick="handleLogsBtn2(event)" style="display:none" title="Click: Logs · Cmd+Shift+Click: Review">Open Logs</button>
+          <button class="btn btn-primary" onclick="copySmartJSON2(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+          <button class="btn btn-secondary" id="logsBtn2" onclick="handleLogsBtn2(event)" style="display:none" title="Click: Logs · Cmd+Shift+Click: Review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg>Open Logs</button>
           <button id="btnAction2" class="btn btn-secondary" onclick="toggleSmartAction(2)">Paste</button>
         </div>
         <div class="c4-history" id="c5History">
           <div class="c4-history-header">
-            <span class="c4-history-title">🕓 Recent Extraction IDs</span>
+            <span class="c4-history-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg>Recent Extraction IDs</span>
           </div>
           <div id="c5HistoryList"></div>
         </div>
@@ -493,11 +323,11 @@
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.4-.7L4 20l1.2-4.2A8 8 0 1 1 20 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg></div><div class="card-heading"><span class="card-title">Smart Message</span><span class="endpoint" id="smartReplyEndpoint">send-reply</span></div><span class="card-number">06</span>
         </div>
         <div class="field-group">
-          <label class="field-label">Paste Slack Alert</label>
-          <textarea id="smartMsg" class="smart-paste-area" style="min-height: 180px;" placeholder="Paste full error — client, thread ID & type detected automatically…" oninput="handleSmartMessage()"></textarea>
+          <label class="field-label" for="smartMsg">Paste Slack Alert</label>
+          <textarea id="smartMsg" class="smart-paste-area" placeholder="Paste full error — client, thread ID & type detected automatically…" oninput="handleSmartMessage()"></textarea>
         </div>
         <div class="field-group">
-          <label class="field-label">Override detected error</label>
+          <label class="field-label" for="errorOverrideSelect">Override detected error</label>
           <select id="errorOverrideSelect" onchange="setErrorOverride(this.value)">
             <option value="">Auto-detect</option>
             <option value="importer">Importer ID</option>
@@ -515,20 +345,20 @@
           </select>
         </div>
         <div id="msgPills" class="detected-pills"></div>
-        <div id="msgStatus" class="status-bar" style="margin-top:0.75rem"></div>
-        <div class="field-group" style="margin-top:1rem">
-          <label class="field-label">Output JSON</label>
-          <textarea id="msgJsonBox" class="textarea-lg" style="height: 250px;" readonly placeholder="JSON will appear here…"></textarea>
+        <div id="msgStatus" class="status-bar"></div>
+        <div class="field-group">
+          <label class="field-label" for="msgJsonBox">Output JSON</label>
+          <textarea id="msgJsonBox" class="textarea-lg" readonly placeholder="JSON will appear here…"></textarea>
         </div>
         <div id="msgStringWarning" class="status-bar warn">⚠️ Contains unreplaced STRING</div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="copyMsgJSON(this)">Copy JSON</button>
+          <button class="btn btn-primary" onclick="copyMsgJSON(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
           <button id="btnAction3" class="btn btn-secondary" onclick="toggleSmartAction(3)">Paste</button>
         </div>
       </div>
 
     </div>
-  </div>
+  </main>
   <footer class="footer"><span>DevEase / Obsidian</span><span>Local JSON generator · No requests sent</span></footer><div id="toast" role="status"></div>
 
   <script>
@@ -708,9 +538,16 @@
     }
     function toggleSettings() {
       const panel = document.querySelector(".settings-panel");
-      panel.classList.toggle("active");
+      document.querySelector(".settings-toggle button").setAttribute("aria-expanded", panel.classList.toggle("active"));
     }
-    function showToast(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",2500); }
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      toastTimer = setTimeout(() => toast.style.display = "none", 2500);
+    }
     function toggleDropdown(id) {
       document.querySelectorAll(".dropdown-panel").forEach(p => { if (p.id !== id) p.style.display = "none"; });
       const dd = document.getElementById(id);
@@ -949,7 +786,7 @@
           </div>
           <div class="c4-hist-preview">
             <div class="c4-hist-json">${entry.json.replace(/</g,"&lt;")}</div>
-            <button class="c4-hist-copy" onclick="copyC4JSON('${entry.id}', this)">Copy JSON</button>
+            <button class="c4-hist-copy" onclick="copyC4JSON('${entry.id}', this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
           </div>
         </div>`).join("");
     }
@@ -996,7 +833,7 @@
           </div>
           <div class="c4-hist-preview">
             <div class="c4-hist-json">${entry.json.replace(/</g,"&lt;")}</div>
-            <button class="c4-hist-copy" onclick="copyC5JSON('${safeId}', this)">Copy JSON</button>
+            <button class="c4-hist-copy" onclick="copyC5JSON('${safeId}', this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
           </div>
         </div>`;
       }).join("");
@@ -1370,10 +1207,8 @@
     // ── DOM READY ──
     document.addEventListener("DOMContentLoaded",()=>{
       buildClientDropdowns();
-      let taps=0,lastTap=0;
-      document.getElementById("brandMark").addEventListener("click",()=>{const now=Date.now();taps=now-lastTap<1200?taps+1:1;lastTap=now;if(taps===5){taps=0;document.body.classList.toggle("midnight-mode");showToast(document.body.classList.contains("midnight-mode")?"MIDNIGHT PROTOCOL // ALL SYSTEMS IMAGINARY":"Obsidian restored");}});
       document.getElementById("customFileInput").addEventListener("keydown",e=>{ if(e.key==="Enter")addCustomFile(); if(e.key==="Escape")document.getElementById("customInputRow").style.display="none"; });
-      document.addEventListener("click",e=>{ if(!e.target.closest(".shipment-wrapper"))document.getElementById("historyDropdown").classList.remove("show"); if(!e.target.closest(".custom-dropdown"))document.querySelectorAll(".dropdown-panel").forEach(p=>p.style.display="none"); if(!e.target.closest(".settings-toggle"))document.querySelector(".settings-panel").classList.remove("active"); });
+      document.addEventListener("click",e=>{ if(!e.target.closest(".shipment-wrapper"))document.getElementById("historyDropdown").classList.remove("show"); if(!e.target.closest(".custom-dropdown"))document.querySelectorAll(".dropdown-panel").forEach(p=>p.style.display="none"); if(!e.target.closest(".settings-toggle") && document.querySelector(".settings-panel.active"))toggleSettings(); });
       document.getElementById("shipmentInput").addEventListener("click",function(e){ if(e.ctrlKey||e.metaKey){const id=getShipmentId();if(!id)return;openLogStream(id,true);} });
       document.querySelectorAll("[data-template]").forEach(item=>{ item.addEventListener("click",function(){ const el=document.getElementById("templateSelect"); el.value=this.textContent.trim();el.setAttribute("data-value",this.getAttribute("data-template")); document.getElementById("templateDropdown").style.display="none";autofillTemplateJSON(); }); });
 
